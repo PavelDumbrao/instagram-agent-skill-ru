@@ -1,119 +1,121 @@
 ---
 name: ig-caption
 description: >-
-  Write the Instagram caption - the line that survives the "... more" cut, the
-  body, the single ask, the search terms and the three hashtags - and lint it
-  before it goes out. Use when the user says "write the caption", "caption this",
-  "what do I put in the description", has a reel or a carousel ready and needs
-  the text, or asks about hashtags.
+  Пишет подпись к посту в Instagram: строку, которая переживёт обрыв «...
+  ещё», основной текст, один призыв, поисковые фразы и до пяти хэштегов, и
+  проверяет её до публикации. Use when пользователь говорит «напиши подпись»,
+  «подпиши пост», «что написать в описании», у него готов рилс или карусель и
+  нужен текст, или он спрашивает про хэштеги.
 ---
 
 # ig-caption
 
-One tool lives in this folder and it runs:
+В папке одна утилита, и она работает:
 
 ```bash
 python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 caption.py caption.txt --keywords "договор с клиентом,цены на дизайн"
 ```
 
-It prints the caption the way the feed prints it: the first 125 characters in a
-box, everything else behind the tap. Read that box before you read anything
-else you wrote.
+Она печатает подпись так, как её печатает лента: первые 125 знаков в рамке,
+остальное за нажатием. Прочитай эту рамку раньше всего остального.
 
-## First, decide which job this caption has
+## Сначала реши, какая у подписи задача
 
-This is the decision that ruins captions when it is skipped.
+Это решение, пропуск которого портит подписи.
 
-**Job A: the video already hooked them.** A Reel carries its own hook in the
-first two seconds, spoken and on screen. The caption is not a second hook and
-competing with the video is how you lose both. Its job is the ask, the context
-that makes the ask make sense, and the words people search.
+**Задача А: ролик уже зацепил.** У рилса свой крючок в первые две секунды,
+голосом и на экране. Подпись — не второй крючок, и спор с видео — способ
+проиграть оба. Её задача — призыв, контекст, при котором призыв понятен, и
+слова, которые ищут.
 
-**Job B: the caption is the content.** A photo, a single image, a carousel
-cover that opens a loop. Here line one is the hook and it works exactly like a
-Reel hook: concrete, short, and cut off at a cliff rather than mid-clause.
+**Задача Б: подпись и есть содержание.** Фото, одна картинка, обложка
+карусели, которая открывает интригу. Здесь первая строка — крючок и работает
+как крючок рилса: конкретно, коротко, обрыв на обрыве, а не посреди
+придаточного.
 
-Ask which one you are writing. If the user has a Reel with a strong hook,
-write A and say why.
+Спроси, какую пишешь. Если у пользователя рилс с сильным крючком, пиши А и
+скажи почему.
 
-## The shape
+## Форма
 
 ```
-Line 1      125 characters of visible space. Job A: the ask, plainly.
-            Job B: the hook.
-            Never a greeting, never a hashtag, never an emoji as the first
-            character.
-Body        short paragraphs, one line of white space between each. Two to six
-            of them. This is where the search terms live.
-The ask     one. Comment a keyword, save it, or DM. One.
-Hashtags    up to five, on their own line at the bottom, or none.
+Строка 1     125 знаков видимого места. Задача А: призыв, прямо.
+             Задача Б: крючок.
+             Никогда не приветствие, не хэштег, не эмодзи первым знаком.
+Текст        короткие абзацы, пустая строка между ними. От двух до шести.
+             Здесь живут поисковые фразы.
+Призыв       один. Написать слово в комментариях, сохранить или в директ. Один.
+Хэштеги      до пяти, отдельной строкой внизу, или ни одного.
 ```
 
-Limit is 2,200 characters and almost nothing needs 2,200. A caption that earns
-the tap and then delivers 600 characters beats one that delivers 1,800.
+Предел 2 200 знаков, и почти ничему не нужно 2 200. Подпись, которая
+заслужила нажатие и отдала 600 знаков, лучше подписи на 1 800.
 
-## Hashtags, honestly
+## Хэштеги, честно
 
-Hashtags are not a reach lever any more, and the platform has now said so with
-a product change. **Instagram capped hashtags at five per post on 18 December
-2025**, down from thirty, telling creators that "using fewer (up to 5) more
-targeted hashtags, rather than many generic ones" performs better. Adam Mosseri
-had already said in February 2025 that hashtags do not work to increase reach
-and are a label, not a distribution lever.
+Хэштеги больше не рычаг охвата, и площадка сказала это изменением продукта.
+**18 декабря 2025 года Instagram ограничил хэштеги пятью на пост** (было
+тридцать) и объяснил авторам, что «меньше (до 5) более точных хэштегов вместо
+множества общих» работают лучше. Ещё в феврале 2025-го Адам Моссери говорил,
+что хэштеги не увеличивают охват: это ярлык, а не способ распространения.
 
-So: up to five, specific, as topic labels. If the user has a block of twenty
-saved in their notes app, that block is now dead weight and the linter will
-fail it.
+Значит: до пяти, конкретные, как ярлыки темы. Если у пользователя в заметках
+сохранён блок из двадцати, этот блок теперь мёртвый груз, и проверка его
+завалит.
 
-`#viral`, `#fyp`, `#explorepage`, `#foryou` describe nothing. Cut them.
+`#рек`, `#хочуврек`, `#рекомендации`, `#viral`, `#fyp` ничего не описывают.
+Убирай.
 
-## Search terms matter more than hashtags now
+## Поисковые фразы сейчас важнее хэштегов
 
-Instagram search reads the caption text. So the phrase the user wants to be
-found for goes in the caption as a phrase a human would type, in a sentence
-that reads normally. "Client proposals" as words in line three, not
-"#clientproposals" in a block at the bottom.
+Поиск Instagram читает текст подписи. Поэтому фраза, по которой пользователь
+хочет находиться, идёт в подпись так, как её набрал бы человек, внутри
+нормального предложения. «Договор с клиентом» словами в третьей строке, а не
+`#договорсклиентом` в блоке внизу. Проверка учитывает падежи: «в договоре с
+клиентом» тоже засчитается.
 
-Ask for two or three of those terms, then pass them to the linter:
+Спроси две–три такие фразы и передай проверке:
 
 ```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
+python3 caption.py draft.txt --keywords "договор с клиентом,цены на дизайн"
 ```
 
-## Rules
+## Правила
 
-- **No link in the caption.** Captions are not clickable. A URL in the body is
-  dead text that says "I do not use this platform". Bio or DM.
-- **One ask.** Two asks is the same as none. `caption.py` counts them.
-- **The keyword ask needs a keyword people can type.** One word, no spaces, no
-  emoji, and say it out loud in the video too. `Comment CONTRACT` works.
-  `Comment "the contract guide"` does not.
-- **Write the first comment separately** if there is a link. Say so in the
-  receipt.
-- **Emoji as punctuation, not decoration.** The linter flags anything over
-  4 per 100 characters.
-- **Alt text is worth 20 seconds.** For carousels and photos, write it. It is
-  read by screen readers and by Instagram.
+- **Без ссылки в подписи.** Подписи не кликаются. Адрес в тексте — мёртвый
+  текст, который говорит «я не пользуюсь этой площадкой». Шапка профиля или
+  директ.
+- **Один призыв.** Два призыва — то же, что ни одного. `caption.py` их считает.
+- **Слово для комментариев должно легко набираться.** Одно слово, без
+  пробелов и эмодзи, и его же скажи вслух в ролике. «Напиши ДОГОВОР»
+  работает. «Напиши „хочу гайд по договорам“» — нет. Русское слово на
+  русской раскладке, без латиницы вперемешку.
+- **Первый комментарий пиши отдельно**, если нужна ссылка. Скажи об этом в
+  итоге.
+- **Эмодзи как пунктуация, не как украшение.** Проверка помечает всё больше
+  4 на 100 знаков.
+- **Альтернативный текст стоит 20 секунд.** Для каруселей и фото напиши его.
+  Его читают экранные дикторы и сам Instagram.
 
-## The loop
+## Цикл
 
-1. Decide Job A or Job B and say which.
-2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
-   anywhere else in the pack.
-4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
-   every WARN out loud rather than silently.
-5. Print the copy-ready block, then the receipt:
+1. Реши: задача А или Б, и скажи какая.
+2. Напиши черновик.
+3. Прогони через `/ig-human`. Подписи короткие, поэтому штамп в них слышнее,
+   чем где-либо в наборе.
+4. Запусти `caption.py` с поисковыми фразами пользователя. Исправь каждую
+   ОШИБКУ. По каждому ВНИМАНИЮ прими решение вслух, а не молча.
+5. Выведи готовый к копированию блок, потом итог:
 
 ```
-CAPTION READY
-job:        A - the reel carries the hook
-visible:    118 of 125 characters used before the cut
-ask:        one, comment CONTRACT
-hashtags:   3
-search:     "client proposals" in line 3, "agency pricing" in line 5
-linter:     READY
+ПОДПИСЬ ГОТОВА
+задача:     А — крючок несёт рилс
+видно:      118 из 125 знаков до обрыва
+призыв:     один, слово ДОГОВОР в комментариях
+хэштеги:    3
+поиск:      «договор с клиентом» в строке 3, «цены на дизайн» в строке 5
+проверка:   ГОТОВО
 ```
 
-Nothing is posted. The user pastes it.
+Ничего не публикуется. Пользователь вставляет сам.

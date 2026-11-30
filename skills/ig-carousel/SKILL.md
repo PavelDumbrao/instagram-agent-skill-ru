@@ -1,103 +1,104 @@
 ---
 name: ig-carousel
 description: >-
-  Build an Instagram carousel - the cover that earns the swipe, slide-by-slide
-  copy, and the 1080x1350 files to upload. Use when the user says "carousel",
-  "slides", "swipe post", "turn this into a carousel", or has a list-shaped or
-  step-shaped idea that would die as a single image.
+  Собирает карусель для Instagram: обложку, которую листают, текст каждого
+  слайда и файлы 1080×1350 для загрузки. Use when пользователь говорит
+  «карусель», «слайды», «пост с листанием», «сделай из этого карусель» или
+  у него идея в виде списка или шагов, которая умрёт в одной картинке.
 ---
 
 # ig-carousel
 
-Carousels are the highest-dwell format on the grid, because a swipe is an
-interaction and a scroll is not. They also get a second chance: Instagram can
-show a carousel again starting from a later slide to someone who did not engage
-the first time, so slide two has to stand on its own as well.
+Карусели дольше всех держат внимание в сетке: свайп — это действие, а
+прокрутка нет. И у них второй шанс: Instagram может снова показать карусель с
+более позднего слайда тому, кто не отреагировал в первый раз, поэтому второй
+слайд тоже должен стоять сам по себе.
 
-The format rewards one idea broken into steps. It punishes a caption cut into
-pieces.
+Формат награждает одну мысль, разбитую на шаги. И наказывает подпись,
+нарезанную на куски.
 
-## When to use it instead of a Reel
+## Когда карусель, а не рилс
 
-Use a carousel when the idea has **sequence and needs to be re-read**: steps, a
-framework with parts, a before and after, a list worth screenshotting. Use a
-Reel when the idea has motion, a face, or a payoff that has to be seen
-happening.
+Карусель — когда у идеи есть **порядок и её нужно перечитать**: шаги,
+схема из частей, до и после, список, который стоит заскринить. Рилс — когда у
+идеи есть движение, лицо или награда, которую нужно увидеть в процессе.
 
-If the idea is one claim, it is neither. Hand it to `/ig-reel` and say so.
+Если идея — одно утверждение, это ни то ни другое. Отдай её в `/ig-reel` и
+скажи об этом.
 
-## Structure
+## Строение
 
-6 to 10 slides. The cap is 20 and 20 is almost always a book nobody finishes.
-Under 5 and the swipe never starts.
+6–10 слайдов. Предел 20, и 20 — почти всегда книга, которую никто не
+дочитает. Меньше 5 — и листать не начинают.
 
 ```
-1         COVER     the hook. 6 words or fewer, at a size that is legible in
-                    the grid at thumbnail. One line of promise under it.
-2         THE STAKE why this matters, in one sentence. This slide is also a
-                    second cover, so it cannot be setup.
-3 to N    ONE IDEA PER SLIDE. A headline of 3 to 7 words, at most 25 words
-                    under it. If a slide needs a paragraph, it is two slides.
-N+1       RECAP     the whole thing as a list. This is the screenshot slide.
-LAST      CTA       one action. Save, comment a keyword, or follow. One.
+1         ОБЛОЖКА   крючок. До 6 слов, такого размера, чтобы читалось в
+                    сетке миниатюрой. Под ним одна строка обещания.
+2         СТАВКА    почему это важно, одним предложением. Этот слайд — тоже
+                    вторая обложка, поэтому он не может быть подводкой.
+3 … N     ОДНА МЫСЛЬ НА СЛАЙД. Заголовок 3–7 слов, под ним не больше 25 слов.
+                    Если слайду нужен абзац, это два слайда.
+N+1       ИТОГ      всё целиком списком. Это слайд, который скринят.
+ПОСЛЕДНИЙ ПРИЗЫВ    одно действие. Сохранить, написать слово или подписаться.
 ```
 
-## Slide copy rules
+## Правила текста слайдов
 
-- **The cover is 80% of the result.** Six words. Big. Nothing on the deck saves
-  a cover nobody swipes.
-- **Design for the grid crop.** The profile grid crops to a portrait rectangle
-  that is taller than it is wide, and the exact ratio has moved more than once.
-  Build at 1080x1350 and keep the cover text well inside the middle, clear of
-  the outer 120 pixels on every side, and the crop stops mattering.
-- **Number the slides** (3/8). Completion goes up when people can see the end.
-- **No slide is a paragraph.** If it cannot be said in 25 words, split it.
-- **The recap slide is the one people screenshot and send.** Sends are the
-  strongest signal you can earn. Make it standalone and readable with no
-  context.
-- **The handle on every slide**, small, bottom corner. Screenshots travel
-  without you.
-- **Alt text on the cover at minimum.** It is read by screen readers and by
+- **Обложка — 80% результата.** Шесть слов. Крупно. Ничто в карусели не
+  спасёт обложку, которую не листают.
+- **Учитывай обрезку сетки.** Сетка профиля режет картинку в вертикальный
+  прямоугольник, и точная пропорция менялась не раз. Делай 1080×1350 и держи
+  текст обложки по центру, дальше 120 пикселей от каждого края, тогда
+  обрезка не важна.
+- **Нумеруй слайды** (3/8). Досматривают чаще, когда видно конец.
+- **Ни один слайд не абзац.** Не помещается в 25 слов — дели.
+- **Слайд-итог скринят и пересылают.** Пересылка — самый сильный сигнал,
+  который можно заработать. Сделай его самостоятельным и понятным без
+  контекста.
+- **Ник на каждом слайде**, мелко, в нижнем углу. Скриншоты уходят без тебя.
+- **Альтернативный текст хотя бы у обложки.** Его читают экранные дикторы и
   Instagram.
+- **Русский текст длиннее английского.** Шрифт с полной кириллицей, без
+  переносов посреди слова в заголовке.
 
-## Building the files
+## Сборка файлов
 
-Instagram wants 1080x1350 (4:5), JPEG or PNG, up to 20 items. Build it as HTML
-and print each slide:
+Instagram принимает 1080×1350 (4:5), JPEG или PNG, до 20 штук. Собери как HTML
+и выведи каждый слайд картинкой:
 
 ```bash
-# one <section> per slide, 1080x1350, page-break-after: always
-# then Chrome headless --print-to-pdf, or any HTML-to-image you already use
+# по <section> на слайд, 1080x1350, page-break-after: always
+# затем Chrome headless --print-to-pdf или любой твой HTML-в-картинку
 ```
 
-Write the HTML with `width:1080px; height:1350px`, a single accent colour, and
-type no smaller than 32px, because this is read on a phone at a third of its
-real size. If the project has a brand skill or a design system, use it and do
-not invent a palette.
+Пиши HTML с `width:1080px; height:1350px`, одним акцентным цветом и текстом не
+меньше 32px: на телефоне это читают в треть настоящего размера. Если в
+проекте есть фирменный стиль или дизайн-система, бери их и не выдумывай
+палитру. Шрифт проверь на кириллицу заранее: подмена шрифта на половине букв
+видна сразу.
 
-## Output
+## Вывод
 
-The slide-by-slide copy first, as a numbered list the user can read in ten
-seconds and edit before anything is rendered. Then the **caption**, which for a
-carousel is Job B in `/ig-caption`: the caption is doing work here, because the
-cover has already used its six words.
+Сначала текст слайдов нумерованным списком, который пользователь прочитает
+за десять секунд и поправит до отрисовки. Потом **подпись**: для карусели это
+задача Б в `/ig-caption`, подпись здесь работает, потому что обложка уже
+потратила свои шесть слов.
 
-Run both through `/ig-human`. Build the files only after the user approves the
-copy.
+Прогони оба через `/ig-human`. Файлы собирай только после одобрения текста.
 
 ```
-CAROUSEL  ·  8 slides
+КАРУСЕЛЬ  ·  8 слайдов
 
-1  COVER   THE $18,000 CLAUSE
-           One line I now put in every contract.
-2  STAKE   I approved the work. They asked for the money back nine days later.
-3          WHAT IT SAYS
-           Payment on delivery, not on approval.
+1  ОБЛОЖКА  ПУНКТ ЗА 180 000 ₽
+            Одна строка, которую я теперь ставлю в каждый договор.
+2  СТАВКА   Я принял работу. Через девять дней клиент попросил деньги назад.
+3           ЧТО В НЁМ
+            Оплата по сдаче, а не по одобрению.
 ...
-7  RECAP   All four lines, in order.
-8  CTA     Comment CONTRACT and I will send the full clause.
+7  ИТОГ     Все четыре строки по порядку.
+8  ПРИЗЫВ   Напиши ДОГОВОР, пришлю пункт целиком.
 
-Caption: Job B, hook in line 1, one ask, 3 tags.
+Подпись: задача Б, крючок в строке 1, один призыв, 3 тега.
 ```
 
-Nothing is uploaded. The user posts it.
+Ничего не загружается. Выкладывает пользователь.

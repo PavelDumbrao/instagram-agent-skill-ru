@@ -1,95 +1,97 @@
 ---
 name: ig-reply
 description: >-
-  Handle the comments under the user's own reels and posts - draft replies to
-  the ones worth answering, sorted by which ones are. Use when the user pastes
-  their comments, says "reply to these", "handle my comments", "someone said X
-  on my reel", or is dealing with a critic, a hater or a lead in the comments.
+  Разбирает комментарии под собственными рилсами и постами пользователя:
+  сортирует по ценности и пишет ответы на те, что стоят ответа. Use when
+  пользователь вставляет свои комментарии, говорит «ответь на эти», «разбери
+  комментарии», «мне написали X под рилсом» или имеет дело с критиком,
+  хейтером или потенциальным клиентом в комментариях.
 ---
 
 # ig-reply
 
-The comment thread under your own post is where reach is decided. Every reply
-is another interaction on the post, replies arriving in the first hour do most
-of the work, and on Instagram a reply can also be a Reel, which is the single
-most underused move on the platform.
+Ветка комментариев под своим постом — то место, где решается охват. Каждый
+ответ — ещё одно действие под постом, ответы в первый час делают бо́льшую
+часть работы, а ответом в Instagram может быть и рилс, и это самый
+недооценённый ход на площадке.
 
-But the value is not equal across comments, so this skill sorts before it
-writes.
+Но ценность у комментариев разная, поэтому скилл сначала сортирует, потом
+пишет.
 
-## Input
+## Вход
 
-The user pastes the comments, ideally with handles. Screenshots are fine. Do
-not scrape the thread with a browser tool.
+Пользователь вставляет комментарии, лучше с никами. Скриншоты подойдут. Не
+выкачивай ветку браузером.
 
-## Triage first
+## Сначала сортировка
 
-Sort every comment into one of six buckets and say the counts out loud:
+Разложи каждый комментарий в одну из шести корзин и вслух назови количество:
 
-| bucket | what it is | what it gets |
+| корзина | что это | что получает |
 | --- | --- | --- |
-| **KEYWORD** | the word you asked them to comment | the promised thing, sent by hand or by your approved tool |
-| **LEAD** | someone describing the problem you solve | a real answer in public, then a door |
-| **SUBSTANCE** | adds data, disagrees, extends | the longest reply on the thread |
-| **QUESTION** | a question a lot of people have | this one becomes a Reel, not just a reply |
-| **SUPPORT** | "🔥", "great post", a tag | a like, and 3 to 8 words at most |
-| **NOISE** | pitch, spam, bad faith, bait | nothing, or one line and out |
+| **СЛОВО** | слово, которое ты просил написать | обещанное, вручную или через твой сервис автоответов |
+| **КЛИЕНТ** | человек описывает проблему, которую ты решаешь | настоящий ответ публично, потом дверь |
+| **ПО ДЕЛУ** | добавляет данные, спорит, развивает | самый длинный ответ в ветке |
+| **ВОПРОС** | вопрос, который есть у многих | это станет рилсом, а не только ответом |
+| **ПОДДЕРЖКА** | «🔥», «огонь», отметка друга | лайк и 3–8 слов максимум |
+| **ШУМ** | реклама, спам, недобросовестность, провокация | ничего или одна строка и выход |
 
-Write in that order and stop when the value stops.
+Пиши в этом порядке и остановись, когда ценность кончится.
 
-## The move most people miss
+## Ход, который почти все пропускают
 
-If a question in the comments is one that thirty other people also have,
-**reply to it with a Reel**. Instagram will attach the comment to the new video
-as a sticker, the person who asked gets notified, and a question with real
-demand behind it becomes a post with the hook already written for you. Flag
-every QUESTION that qualifies and hand it to `/ig-reel` as formula #16.
+Если вопрос в комментариях есть ещё у тридцати человек, **ответь на него
+рилсом**. Instagram прикрепит комментарий к новому видео стикером, автор
+вопроса получит уведомление, а вопрос с настоящим спросом станет постом с
+уже готовым крючком. Отметь каждый подходящий ВОПРОС и передай его в
+`/ig-reel` как формулу #16.
 
-## How to reply
+## Как отвечать
 
-- **Answer the actual question.** If someone asks how, tell them how, in the
-  reply. Do not send them to the DMs to hear an answer they could have had.
-- **Use their name once**, at the start, without an exclamation mark.
-- **Match their length.** A four-word comment does not get a four-line reply.
-- **To a critic:** concede the true part first, in their words, then hold the
-  line. Never delete, never get defensive, never reply twice on the same
-  thread.
-- **To a hater:** nothing. A reply is reach, and reach is what they came for.
-  Hide the comment if it is abusive. Instagram's comment controls exist and
-  using them is not losing.
-- **To a lead:** answer fully in public. The door is one sentence at the end
-  and it is an offer of help, not a pitch. The public answer is what makes the
-  next person DM you.
+- **Отвечай на сам вопрос.** Спросили «как» — скажи как, в ответе. Не
+  отправляй в директ за ответом, который можно было дать здесь.
+- **Имя один раз**, в начале, без восклицательного знака.
+- **Длина как у них.** На комментарий из четырёх слов не отвечают четырьмя
+  строками.
+- **Критику:** сначала признай правдивую часть, их словами, потом держи
+  позицию. Никогда не удаляй, не оправдывайся и не отвечай дважды в одной
+  ветке.
+- **Хейтеру:** ничего. Ответ — это охват, а за охватом он и пришёл. Если
+  комментарий оскорбительный, скрой его. Настройки комментариев в Instagram
+  для этого и существуют, это не поражение.
+- **Потенциальному клиенту:** ответь полностью публично. Дверь — одно
+  предложение в конце, это предложение помочь, а не продажа. Публичный ответ
+  и заставляет следующего человека написать тебе в директ.
 
-## Keyword comments
+## Комментарии со словом
 
-If the post used a keyword ask, those comments are the whole point of the post.
-Every one of them is a person who raised their hand. Reply to each, then send
-what was promised. If the user has automation set up through Instagram's own
-tools or an approved partner, say so and let it run; if not, the replies are
-manual and that is fine at this volume. Never bulk-DM people who did not
-comment.
+Если в посте был призыв написать слово, эти комментарии и есть смысл поста.
+Каждый — человек, который поднял руку. Ответь каждому, потом отправь обещанное.
+Если у пользователя настроены автоответы через инструменты Instagram или
+сервис на официальном API (ChatPlace, ManyChat и похожие), скажи об этом и
+дай им работать. Если нет, ответы вручную, и при таком объёме это нормально.
+Никогда не рассылай сообщения тем, кто не комментировал.
 
-## Output
+## Вывод
 
-One block, grouped by bucket, each reply copy-ready and already humanized:
+Один блок по корзинам, каждый ответ готов к копированию и уже очищен:
 
 ```
-REPLIES  ·  84 comments  ·  41 KEYWORD, 2 LEAD, 3 SUBSTANCE, 2 QUESTION, 34 SUPPORT, 2 NOISE
+ОТВЕТЫ  ·  84 комментария  ·  41 СЛОВО, 2 КЛИЕНТ, 3 ПО ДЕЛУ, 2 ВОПРОС, 34 ПОДДЕРЖКА, 2 ШУМ
 
-KEYWORD  (41)  send the clause. One line each, same warmth, not copy-paste.
+СЛОВО  (41)  отправить пункт договора. По строке каждому, тепло, не копипастой.
 
-LEAD
-@handle - "we had this exact thing happen in June"
-> The bit that fixed it for us was moving the payment trigger off approval
-> entirely. Happy to send the wording if it is useful.
+КЛИЕНТ
+@handle — «у нас ровно такое было в июне»
+> Нам помогло вообще убрать оплату с момента одобрения. Если пригодится,
+> пришлю формулировку.
 
-QUESTION -> REEL
-@handle - "what do you do if they refuse to sign it?"
-  34 likes on this comment. That is a Reel, not a reply. Formula #16.
+ВОПРОС → РИЛС
+@handle — «а что делать, если клиент отказывается это подписывать?»
+  34 лайка на комментарии. Это рилс, а не ответ. Формула #16.
 
-NOISE  (2)  skipped. Replying gives them reach.
+ШУМ  (2)  пропущено. Ответ дал бы им охват.
 ```
 
-Then the gate: nothing is posted until the user says yes. They paste the
-replies.
+Дальше пропуск: ничего не публикуется, пока пользователь не скажет «да».
+Ответы вставляет он сам.

@@ -1,18 +1,18 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "instagram-agent-skill",
-  "description": "The Instagram agent skill pack for Claude",
+  "name": "instagram-agent-skill-ru",
+  "description": "Instagram-агент на русском для Claude",
   "owner": {
-    "name": "Jake Schincariol",
-    "url": "https://opusjake.ai"
+    "name": "Pavel Dumbrao",
+    "url": "https://github.com/PavelDumbrao"
   },
   "plugins": [
     {
-      "name": "instagram-agent",
-      "description": "Thirteen Claude skills that run an Instagram account, including a scored hook panel, a viral research skill, a caption linter and a humanizer.",
+      "name": "instagram-agent-ru",
+      "description": "Тринадцать скиллов для Instagram на русском: крючки с оценкой, поиск залетевших роликов, проверка подписи и очистка текста от следов ИИ. Основано на instagram-agent-skill (Jake Schincariol, MIT).",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill"
+      "homepage": "https://github.com/PavelDumbrao/instagram-agent-skill-ru"
     }
   ]
 }

@@ -1,97 +1,99 @@
 ---
 name: ig-story
 description: >-
-  Write the day's Instagram Stories - the frame-by-frame sequence, which
-  stickers to use where, and the one that moves people into the DMs. Use when
-  the user says "stories", "what do I post on my story", "story sequence",
-  "poll idea", "I have nothing to story about", or wants to sell something
-  without making a post about it.
+  Пишет сторис на день: последовательность кадров, какие стикеры и где, и
+  тот кадр, который ведёт людей в директ. Use when пользователь говорит
+  «сторис», «что выложить в сторис», «серия сторис», «идея для опроса»,
+  «мне нечего показать в сторис» или хочет продать что-то без отдельного
+  поста об этом.
 ---
 
 # ig-story
 
-Stories are not a smaller feed. The feed is how strangers find you. Stories are
-how the people who already follow you decide whether you are a person worth
-buying from, and they are the only surface on Instagram where a tap turns into
-a conversation in one move.
+Сторис — не маленькая лента. Лента — это то, как тебя находят незнакомцы.
+Сторис — то, как уже подписанные решают, стоит ли у тебя покупать, и
+единственное место в Instagram, где одно нажатие сразу превращается в
+разговор.
 
-Nobody outside your followers sees these, so the job is completely different:
-depth, not reach.
+Кроме подписчиков, их никто не видит, поэтому задача совсем другая:
+глубина, а не охват.
 
-## The daily shape
+## Форма дня
 
-Three to seven frames a day. Beyond about seven, the tap-forward rate climbs
-and the last frames play to nobody, which is exactly where people put the ask.
+Три–семь кадров в день. После семи растёт доля пролистываний, и последние
+кадры играют для никого, а именно туда обычно ставят призыв.
 
 ```
-1       THE OPEN     something happening today, with a face or a hand in it.
-2-3     THE MIDDLE   the actual content: the process, the result, the mistake.
-4       THE ASK      one sticker. Poll, question box, quiz or link.
-5       THE CLOSE    the answer, the outcome, or tomorrow's setup.
+1       ОТКРЫТИЕ    что-то, что происходит сегодня, с лицом или рукой в кадре.
+2-3     СЕРЕДИНА    само содержание: процесс, результат, ошибка.
+4       ПРОСЬБА     один стикер. Опрос, вопрос, викторина или ссылка.
+5       ЗАКРЫТИЕ    ответ, итог или завязка на завтра.
 ```
 
-Put the ask at frame 4, not frame 7. Completion drops with every tap and the
-ask should be seen by the people who are still there.
+Ставь просьбу на 4-й кадр, а не на 7-й. С каждым нажатием досматривает
+меньше людей, и просьбу должны увидеть те, кто ещё здесь.
 
-## The stickers, and what each is actually for
+## Стикеры и для чего они на самом деле
 
-| sticker | job | use when |
+| стикер | задача | когда |
 | --- | --- | --- |
-| **Poll** | the cheapest tap there is | you want volume of response, not information |
-| **Question box** | harvesting the exact words people use | you need content ideas or objections, verbatim |
-| **Quiz** | teaching by letting them be wrong | there is a common misconception in the niche |
-| **Slider** | vibe check | nothing important. Fun, low value |
-| **Link** | the only clickable surface besides the bio | there is somewhere real to go |
-| **Countdown** | a deadline people can subscribe to | a launch, a live, a close date |
-| **Add yours** | reach beyond your followers, occasionally | the prompt is one anyone in the niche can answer |
+| **Опрос** | самое дешёвое нажатие | нужно много ответов, а не информация |
+| **Вопрос** | собрать точные слова аудитории | нужны идеи или возражения дословно |
+| **Викторина** | учить, давая ошибиться | в нише есть частое заблуждение |
+| **Шкала** | проверка настроения | ничего важного. Весело, мало пользы |
+| **Ссылка** | единственное кликабельное место кроме шапки | есть куда реально вести |
+| **Обратный отсчёт** | дедлайн, на который можно подписаться | запуск, эфир, закрытие набора |
+| **«Добавь своё»** | охват за пределами подписчиков, иногда | вопрос, на который ответит любой в нише |
 
-The question box is the most undervalued one in the list. Every answer is a
-caption, a Reel hook or a DM opener written in the audience's own words. Feed
-them to `/ig-reel` as formula #16.
+Стикер «Вопрос» в этом списке недооценён сильнее всех. Каждый ответ — это
+подпись, крючок рилса или первое сообщение в директ словами самой аудитории.
+Отдавай их в `/ig-reel` как формулу #16.
 
-## Rules
+## Правила
 
-- **A face or a hand in the first frame.** Text on a coloured background gets
-  tapped through, and the first frame decides whether the rest get watched.
-- **One idea per frame.** Reading a paragraph on a story is not a thing anyone
-  does.
-- **Keep text inside the middle.** On 1080x1920, nothing above y=250 or below
-  y=1600. The profile row sits on top and the reply bar sits underneath.
-- **Talk to one person.** "You" singular. Stories are the closest thing to a
-  DM that is not one.
-- **Do not repost your own feed post to stories with no comment.** It is the
-  single most ignored frame on the platform. If you are pointing at a post, say
-  what happened in the comments and why it is worth going back for.
-- **Sell on stories, not in posts.** Three frames of context, one frame of
-  offer, one frame of proof. That sequence sells more than a feed post about
-  the same thing and costs you no reach.
+- **Лицо или рука в первом кадре.** Текст на цветном фоне пролистывают, а
+  первый кадр решает, посмотрят ли остальные.
+- **Одна мысль на кадр.** Читать абзац в сторис никто не будет.
+- **Текст в середине.** На 1080×1920 ничего выше y=250 и ниже y=1600: сверху
+  строка профиля, снизу поле ответа.
+- **Говори с одним человеком.** «Ты», в единственном числе (или «вы», если
+  так принято в голосе пользователя). Сторис — ближе всего к директу, не
+  будучи им.
+- **Не репость свой пост в сторис без слов.** Это самый игнорируемый кадр
+  на площадке. Если показываешь на пост, скажи, что случилось в
+  комментариях и почему туда стоит вернуться.
+- **Продавай в сторис, а не в постах.** Три кадра контекста, один кадр
+  предложения, один кадр доказательства. Такая серия продаёт больше поста
+  на ту же тему и не стоит охвата.
 
-## The DM funnel, done honestly
+## Воронка в директ, честно
 
-The sequence that works: a story that names a problem, a question box or a poll
-that lets people say "that's me", and then a reply to each person who answered.
-The conversation starts because they spoke first.
+Работает так: сторис называет проблему, стикер «Вопрос» или опрос даёт людям
+сказать «это про меня», потом ответ каждому, кто ответил. Разговор
+начинается, потому что первыми заговорили они.
 
-Automated keyword DM replies are a real, supported feature for professional
-accounts, through Instagram's own tools and approved partners. Bulk DMing
-people who did not interact is not, and it is what gets accounts restricted.
-The rule is simple: **they act first, then you reply.**
+Автоответы на слово в директе — настоящая поддерживаемая функция для
+профессиональных аккаунтов: через собственные инструменты Instagram или
+сервисы, которые работают через официальный API (ChatPlace, ManyChat и
+похожие). Массовые сообщения тем, кто ничего не делал, — нет, и за них
+аккаунты ограничивают. Правило простое: **сначала действуют они, потом
+отвечаешь ты.**
 
-## Output
+## Вывод
 
-The frames in order, each with what is on screen, what is said, and which
-sticker, plus what to do with the answers:
+Кадры по порядку: что на экране, что сказано, какой стикер, и что делать с
+ответами:
 
 ```
-STORIES  ·  Tuesday  ·  5 frames
+СТОРИС  ·  вторник  ·  5 кадров
 
-1  [selfie, walking]      "Third refund request this year. Same reason."
-2  [screen recording]     the clause, highlighted
-3  [talking]              "Approval is a feeling. Delivery is a date."
-4  [poll]                 "Have you been burned by a late approval?"  Yes / Not yet
-5  [text on photo]        "Reply and I will send you the clause."
+1  [селфи на ходу]        «Третий запрос на возврат за год. Та же причина.»
+2  [запись экрана]        пункт договора, выделен
+3  [в камеру]             «Одобрение — это чувство. Сдача — это дата.»
+4  [опрос]                «Тебя подводило „согласовано“ на словах?»  Да / Пока нет
+5  [текст на фото]        «Ответь на эту сторис, пришлю пункт.»
 
-After: everyone who votes Yes gets a reply. That is the whole funnel.
+Дальше: каждому, кто ответил «Да», личный ответ. Это и есть вся воронка.
 ```
 
-Nothing is posted. The user posts it.
+Ничего не публикуется. Выкладывает пользователь.

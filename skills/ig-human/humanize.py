@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """
-humanize.py - strip the machine fingerprint out of a draft.
+humanize.py - убирает машинный отпечаток из черновика. Русская версия.
 
-Three passes, in this order:
+Три прохода, в таком порядке:
 
-  1. INVISIBLE   delete or normalise the characters a human keyboard never
-                 produces: zero-width joiners, word joiners, soft hyphens,
-                 BOMs, Unicode tag characters, non-breaking and narrow spaces.
-                 These survive copy-paste and are the most mechanical tell in
-                 any generated text.
-  2. TYPOGRAPHIC em dash -> comma, en dash -> hyphen, curly quotes -> straight,
-                 ellipsis -> three dots, bullet -> hyphen.
-  3. LEXICAL     replace the slop lexicon in slop.json with plain words,
-                 preserving capitalisation and leaving URLs untouched.
+  1. НЕВИДИМОЕ    удаляет или нормализует символы, которых не бывает на
+                  клавиатуре: соединители нулевой ширины, мягкие переносы,
+                  BOM, теги Unicode, неразрывные и узкие пробелы. Они
+                  переживают копирование и выдают сгенерированный текст
+                  механичнее всего.
+  2. ТИПОГРАФИКА  длинное тире -> дефис с пробелами (в русском тире бывает
+                  нужно по грамматике, поэтому не запятая, как в английской
+                  версии), «английские» кавычки -> прямые, многоточие одним
+                  знаком -> три точки, маркер списка -> дефис. Ёлочки «»
+                  остаются: это обычная русская кавычка.
+  3. СЛОВАРЬ      меняет штампы из slop.json на простые слова, сохраняет
+                  заглавную букву и не трогает ссылки. Слова с заменой null
+                  (род и падеж не угадать) не меняет, а помечает.
 
-Structural tells (rule-of-three, "not just X, it's Y", hashtag walls) are
-REPORTED, never auto-rewritten - rewriting a sentence's shape needs judgement,
-so that is the model's job, not a regex's.
+Признаки построения (тройки, «это не просто X, а Y», стены хэштегов, тире
+в каждом втором предложении) только ПОМЕЧАЮТСЯ и не переписываются:
+менять форму предложения — работа для модели или человека, а не регулярки.
 
-Usage
+Запуск
   python3 humanize.py draft.txt
   python3 humanize.py draft.txt --report
   pbpaste | python3 humanize.py - --report
@@ -36,7 +40,7 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
 
-URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
+URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+|\bt\.me/\S+")
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
 
 
@@ -45,8 +49,16 @@ def load_lexicon(path=LEX):
         return json.load(fh)
 
 
+def term_pattern(find):
+    """Слово или фраза из словаря как регулярка: границы по буквам,
+    любые пробелы между словами, «ё» совпадает и с «е»."""
+    body = re.escape(find).replace(r"\ ", r"\s+")
+    body = body.replace("ё", "[её]").replace("Ё", "[ЁЕ]")
+    return re.compile(r"(?<!\w)" + body + r"(?!\w)", re.IGNORECASE)
+
+
 def _cp(spec):
-    """'U+200B' -> '\\u200b';  'U+E0000-U+E007F' -> (start, end)."""
+    """'U+200B' -> код;  'U+E0000-U+E007F' -> (начало, конец)."""
     if "-" in spec:
         a, b = spec.split("-")
         return (int(a[2:], 16), int(b[2:], 16))
@@ -54,7 +66,7 @@ def _cp(spec):
 
 
 def protect_urls(text):
-    """Swap URLs for placeholders so no pass rewrites inside a link."""
+    """Прячет ссылки за метками, чтобы ни один проход не правил внутри ссылки."""
     found = []
 
     def stash(m):
@@ -71,7 +83,7 @@ def restore_urls(text, found):
 
 
 def pass_invisible(text, lex):
-    """Delete or space-normalise invisible characters. Returns (text, hits)."""
+    """Удаляет невидимые символы или меняет их на пробел. Возвращает (текст, находки)."""
     hits = []
     for entry in lex["invisible"]:
         cp = _cp(entry["cp"])
@@ -82,13 +94,13 @@ def pass_invisible(text, lex):
         n = len(re.findall(pattern, text))
         if n:
             hits.append({"name": entry["cp"] + " " + entry["name"], "count": n,
-                         "action": entry["action"]})
+                         "action": "удалить" if entry["action"] == "delete" else "пробел"})
             text = re.sub(pattern, "" if entry["action"] == "delete" else " ", text)
-    # Any remaining Cf (format) character is invisible by definition.
+    # Любой оставшийся форматирующий символ (категория Cf) невидим по определению.
     stray = [c for c in text if unicodedata.category(c) == "Cf"]
     if stray:
-        hits.append({"name": "other invisible format chars", "count": len(stray),
-                     "action": "delete"})
+        hits.append({"name": "другие невидимые символы", "count": len(stray),
+                     "action": "удалить"})
         text = "".join(c for c in text if unicodedata.category(c) != "Cf")
     return text, hits
 
@@ -100,19 +112,17 @@ def pass_typographic(text, lex):
         n = text.count(ch)
         if not n:
             continue
-        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
+        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(пробел)"})
         if ch == "—":
-            # " word — word " and "word—word" both collapse to a comma + space.
-            text = re.sub(r"\s*—\s*", ", ", text)
+            # «слово — слово» и «слово—слово» становятся «слово - слово».
+            text = re.sub(r"[ \t]*—[ \t]*", " - ", text)
+            text = re.sub(r"(?m)^ - ", "- ", text)
         elif ch == "–":
             text = re.sub(r"\s*–\s*(?=\d)", "-", text)      # 5–10  -> 5-10
-            text = re.sub(r"\s+–\s+", ", ", text)            # used as em dash
+            text = re.sub(r"[ \t]+–[ \t]+", " - ", text)     # вместо тире
             text = text.replace("–", "-")
         else:
             text = text.replace(ch, entry["to"])
-    # A comma inserted before existing punctuation reads wrong.
-    text = re.sub(r",\s*([,.;:!?])", r"\1", text)
-    text = re.sub(r",\s*\n", "\n", text)
     return text, hits
 
 
@@ -127,41 +137,36 @@ def _match_case(src, repl):
 
 
 def pass_lexical(text, lex):
-    """Replace slop words and phrases. Longest first so phrases win."""
+    """Меняет штампы. Сначала длинные, чтобы фразы выигрывали у слов."""
     hits = []
+    manual = []
     entries = sorted(lex["phrases"] + lex["words"],
                      key=lambda e: len(e["find"]), reverse=True)
     for entry in entries:
-        find = entry["find"]
-        pattern = re.compile(r"\b" + re.escape(find).replace(r"\ ", r"\s+") + r"\b",
-                             re.IGNORECASE)
+        pattern = term_pattern(entry["find"])
         found = pattern.findall(text)
         if not found:
             continue
-        hits.append({"find": find, "replace": entry["replace"] or "(deleted)",
+        if entry.get("replace") is None:
+            manual.append({"find": entry["find"], "count": len(found), "family": entry["family"]})
+            continue
+        hits.append({"find": entry["find"], "replace": entry["replace"] or "(удалено)",
                      "count": len(found), "family": entry["family"]})
         text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]), text)
-    # Clean up after deletions. Deleting a whole clause leaves orphaned
-    # punctuation behind ("system. ." or a line that now opens on a comma),
-    # and that reads worse than the slop did.
+    # Уборка после удалений. Удалённая вставка оставляет висящую пунктуацию
+    # («система. .» или строка, которая теперь начинается с запятой).
     text = re.sub(r"[ \t]{2,}", " ", text)
-    text = re.sub(r"(?m)^[ \t]*(?:[,.;:]+[ \t]*)+", "", text)
-    text = re.sub(r"(?m)^[ \t](?=\S)", "", text)       # one space left by a deletion.
-                                                      # Deeper indents are deliberate.
-    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
-    text = re.sub(r",\s*([,.;:!?])", r"\1", text)      # an em dash became a comma,
-                                                      # then the clause after it went
-    text = text.replace("...", "\x00ELL\x00")          # protect real ellipses
+    text = re.sub(r"(?m)^[ \t]*(?:[,.;:!?]+[ \t]*)+", "", text)
+    text = re.sub(r"(?m)^[ \t](?=\S)", "", text)
+    text = re.sub(r"[ \t]+([,.;:!?])", r"\1", text)
+    text = re.sub(r",\s*([,.;:!?])", r"\1", text)
+    text = text.replace("...", "\x00ELL\x00")          # настоящие многоточия не трогаем
     text = re.sub(r"\.\s*\.+", ".", text)
     text = re.sub(r"([!?])\s*\.", r"\1", text)
     text = text.replace("\x00ELL\x00", "...")
     text = re.sub(r"(?m)^[ \t]+$", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
-    # An em dash that became a comma, followed by a sentence connective, leaves
-    # a splice ("is important, also, it's proof"). Promote it to a full stop.
-    text = re.sub(r",\s*(also|so|still|basically|in the end)\s*,\s*",
-                  lambda m: ". " + m.group(1)[0].upper() + m.group(1)[1:] + ", ", text)
-    return text, hits
+    return text, hits, manual
 
 
 def scan_structures(text, lex):
@@ -174,32 +179,40 @@ def scan_structures(text, lex):
         found = pattern.findall(text)
         if found:
             flags.append({"name": s["name"], "count": len(found), "fix": s["fix"]})
-    # Sentence-length uniformity is structural too.
-    lens = [len(s.split()) for s in SENT_RE.findall(text) if len(s.split()) > 2]
+    sents = [s for s in SENT_RE.findall(text) if len(s.split()) > 2]
+    # Тире в русском законно, но модель ставит его почти в каждое предложение.
+    dashes = len(re.findall(r"\s[—–-]\s", text))
+    if len(sents) >= 4 and dashes / len(sents) > 0.5:
+        flags.append({
+            "name": f"Тире почти в каждом предложении ({dashes} на {len(sents)})",
+            "count": dashes,
+            "fix": "Оставь тире там, где без него нельзя. Остальное — точка или запятая.",
+        })
+    # Одинаковая длина предложений — тоже признак построения.
+    lens = [len(s.split()) for s in sents]
     if len(lens) >= 4:
         mean = sum(lens) / len(lens)
         var = sum((n - mean) ** 2 for n in lens) / len(lens)
         cv = (var ** 0.5) / mean if mean else 0
         if cv < 0.35:
             flags.append({
-                "name": f"Uniform sentence length (variation {cv:.2f})",
+                "name": f"Предложения одной длины (разброс {cv:.2f})",
                 "count": len(lens),
-                "fix": "Break one sentence in half. Let another run long. Machines write even.",
+                "fix": "Разрежь одно предложение пополам. Другое растяни. Машина пишет ровно.",
             })
     return flags
 
 
 def restore_capitals(original, text):
-    """Deleting an opener leaves the next word lower case.
+    """Удалённое начало фразы оставляет следующее слово со строчной буквы.
 
-    Only fix it for writers who capitalise their sentences in the first place:
-    a deliberately lower-case voice is a style, not an artefact, and shouting
-    over it would be exactly the kind of thing this script exists to stop.
+    Чиним только у тех, кто сам пишет предложения с заглавной: намеренно
+    строчный стиль — это стиль, а не артефакт.
     """
-    starts = re.findall(r"(?:^|[.!?]\s+|\n)\s*([A-Za-z])", original)
+    starts = re.findall(r"(?:^|[.!?]\s+|\n)\s*([A-Za-zА-Яа-яЁё])", original)
     if not starts or sum(1 for c in starts if c.isupper()) * 2 < len(starts):
         return text
-    return re.sub(r"(?:^|(?<=[.!?] )|(?<=[.!?]\n)|(?<=\n))\s*([a-z])",
+    return re.sub(r"(?:^|(?<=[.!?] )|(?<=[.!?]\n)|(?<=\n))\s*([a-zа-яё])",
                   lambda m: m.group(0)[:-1] + m.group(1).upper(), text)
 
 
@@ -208,13 +221,14 @@ def humanize(text, lex):
     text, urls = protect_urls(text)
     text, inv = pass_invisible(text, lex)
     text, typo = pass_typographic(text, lex)
-    text, lexi = pass_lexical(text, lex)
+    text, lexi, manual = pass_lexical(text, lex)
     text = restore_capitals(raw_for_case, text)
     text = restore_urls(text, urls)
     return text.strip() + "\n", {
         "invisible": inv,
         "typographic": typo,
         "lexical": lexi,
+        "manual": manual,
         "structures": scan_structures(text, lex),
     }
 
@@ -227,39 +241,44 @@ def render_report(report, out=sys.stderr):
         + sum(h["count"] for h in report["typographic"]) \
         + sum(h["count"] for h in report["lexical"])
 
-    head("HUMANIZE REPORT")
-    print(f"{total} machine artefacts removed, "
-          f"{len(report['structures'])} structural tells flagged for rewrite", file=out)
+    head("ОТЧЁТ ОЧИСТКИ")
+    print(f"убрано машинных следов: {total}; "
+          f"на ручную правку: {len(report['manual'])} слов и {len(report['structures'])} построений",
+          file=out)
 
     if report["invisible"]:
-        head("1. INVISIBLE CHARACTERS")
+        head("1. НЕВИДИМЫЕ СИМВОЛЫ")
         for h in report["invisible"]:
             print(f"  {h['count']:>3}x  {h['name']}  -> {h['action']}", file=out)
     if report["typographic"]:
-        head("2. TYPOGRAPHY")
+        head("2. ТИПОГРАФИКА")
         for h in report["typographic"]:
             print(f"  {h['count']:>3}x  {h['name']}  -> {h['to']}", file=out)
     if report["lexical"]:
-        head("3. SLOP LEXICON")
+        head("3. ШТАМПЫ (заменены)")
         for h in report["lexical"]:
             print(f"  {h['count']:>3}x  {h['find']}  -> {h['replace']}   [{h['family']}]", file=out)
+    if report["manual"]:
+        head("4. ШТАМПЫ (замени сам: род и падеж не угадать)")
+        for h in report["manual"]:
+            print(f"  {h['count']:>3}x  {h['find']}   [{h['family']}]", file=out)
     if report["structures"]:
-        head("4. STRUCTURAL TELLS  (not auto-fixed - rewrite these yourself)")
+        head("5. ПОСТРОЕНИЯ (не правятся автоматически, перепиши сам)")
         for h in report["structures"]:
             print(f"  {h['count']:>3}x  {h['name']}\n        {h['fix']}", file=out)
     if not any(report.values()):
-        head("CLEAN")
-        print("  Nothing to strip.", file=out)
+        head("ЧИСТО")
+        print("  Убирать нечего.", file=out)
     print("", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Strip the machine fingerprint out of a draft.")
-    ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
-    ap.add_argument("-o", "--out", help="write cleaned text here instead of stdout")
-    ap.add_argument("--report", action="store_true", help="print what changed, to stderr")
-    ap.add_argument("--json", action="store_true", help="emit {text, report} as JSON")
-    ap.add_argument("--lexicon", default=LEX, help="path to slop.json")
+    ap = argparse.ArgumentParser(description="Убрать машинный отпечаток из черновика.")
+    ap.add_argument("input", nargs="?", default="-", help="файл или - для stdin")
+    ap.add_argument("-o", "--out", help="записать очищенный текст сюда, а не в stdout")
+    ap.add_argument("--report", action="store_true", help="показать, что изменилось (в stderr)")
+    ap.add_argument("--json", action="store_true", help="вывести {text, report} в JSON")
+    ap.add_argument("--lexicon", default=LEX, help="путь к slop.json")
     args = ap.parse_args()
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
@@ -272,7 +291,7 @@ def main():
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(clean)
-        print(f"wrote {args.out}", file=sys.stderr)
+        print(f"записано в {args.out}", file=sys.stderr)
     else:
         sys.stdout.write(clean)
     if args.report:

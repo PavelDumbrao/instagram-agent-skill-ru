@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """
-detect.py - a five-check panel that scores how machine-written a draft looks.
+detect.py - пять проверок, которые оценивают, насколько текст похож на
+машинный. Русская версия.
 
-What this is:  five local heuristics modelled on the signals public AI
-detectors actually measure - sentence-length variation, concreteness, stock
-vocabulary, typographic fingerprint, and voice. Every score is computed on
-your machine from the text alone. Nothing is uploaded.
+Что это: пять локальных эвристик по тем же сигналам, на которые смотрят
+публичные детекторы ИИ: разброс длины предложений, конкретика, штампы,
+типографский отпечаток и живой голос. Всё считается на твоём компьютере
+только по тексту, ничего никуда не отправляется.
 
-What this is NOT:  GPTZero, Originality, Copyleaks, Winston or Turnitin.
-It does not call their APIs and it cannot promise their verdict. It catches
-the things they all key on, which is why fixing them tends to move their
-numbers too - but the only honest claim is the one on this line.
+Чем это НЕ является: GPTZero, Originality, Copyleaks, Winston, Turnitin или
+«Антиплагиат». Их API не вызываются, их вердикт не обещается. Проверки ловят
+то же, на что смотрят все они, поэтому исправление обычно двигает и их цифры.
+Больше этого утверждать честно нельзя.
 
-Each check returns a HUMAN score from 0 to 100. Higher is better.
+В русском нет английских сокращений (it's, don't), поэтому вместо них голос
+меряется разговорными частицами и словами: ну, же, ведь, вот, прям, кстати.
 
-Usage
+Каждая проверка даёт ЧЕЛОВЕЧНОСТЬ от 0 до 100, больше — лучше.
+
+Запуск
   python3 detect.py draft.txt
   pbpaste | python3 detect.py -
   python3 detect.py draft.txt --json
-  python3 detect.py before.txt after.txt      # compare two drafts
+  python3 detect.py before.txt after.txt      # сравнить два варианта
 """
 
 import argparse
@@ -33,11 +37,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
 
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
-WORD_RE = re.compile(r"[A-Za-z']+")
-CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b", re.IGNORECASE)
-PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
-NUMBERS = re.compile(r"\b\d[\d,.]*%?\b|\$\d")
-PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё']+")
+# Разговорные частицы и слова: в живой речи они есть, в машинном тексте их нет.
+COLLOQUIAL = re.compile(
+    r"(?i)(?<!\w)(?:ну|же|ведь|вот|прям|прямо|кстати|короче|типа|вообще|реально|"
+    r"честно|блин|щас|чё|ага|ок|окей|давай|слушай|смотри|кароч|норм|ладно|"
+    r"даже|аж|ещё|еще|уж)(?!\w)|-то(?!\w)|-ка(?!\w)")
+PRONOUNS = re.compile(
+    r"(?i)(?<!\w)(?:я|меня|мне|мной|мой|моя|моё|мое|мои|моих|мы|нас|нам|нами|наш|наша|наше|наши|"
+    r"ты|тебя|тебе|тобой|твой|твоя|твоё|твое|твои|вы|вас|вам|вами|ваш|ваша|ваше|ваши)(?!\w)")
+NUMBERS = re.compile(r"\b\d[\d\s,.]*%?|[$€₽]\s?\d|\d\s?₽")
+PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b(?:[A-ZА-ЯЁ][a-zа-яё]{2,}|[A-Z]{2,}|[А-ЯЁ]{2,})\b", re.MULTILINE)
+# Числа, сказанные словами, так же конкретны, как цифры.
+SPOKEN_NUMBERS = re.compile(
+    r"(?i)(?<!\w)(?:два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|\w+надцать|"
+    r"двадцать|тридцать|сорок|пятьдесят|сто|двести|триста|пятьсот|тысяч\w*|миллион\w*|"
+    r"полтора|полторы|вдвое|втрое|дважды|трижды)(?!\w)")
 
 
 def clamp(n):
@@ -45,7 +60,7 @@ def clamp(n):
 
 
 def scale(value, human, machine):
-    """Map value onto 0-100 where `human` -> 100 and `machine` -> 0."""
+    """Переводит значение в 0–100, где `human` -> 100, `machine` -> 0."""
     if human == machine:
         return 50.0
     return clamp((value - machine) / (human - machine) * 100)
@@ -59,72 +74,78 @@ def words(text):
     return WORD_RE.findall(text)
 
 
+def term_pattern(find):
+    body = re.escape(find).replace(r"\ ", r"\s+").replace("ё", "[её]")
+    return re.compile(r"(?<!\w)" + body + r"(?!\w)", re.IGNORECASE)
+
+
 def check_burstiness(text):
-    """Humans vary sentence length hard. Models write even."""
+    """Люди сильно меняют длину предложений. Модели пишут ровно."""
     lens = [len(s.split()) for s in sentences(text)]
     if len(lens) < 4:
-        return 50.0, "too short to judge"
+        return 50.0, "слишком коротко для оценки"
     mean = statistics.mean(lens)
     cv = statistics.pstdev(lens) / mean if mean else 0
-    score = scale(cv, human=0.70, machine=0.22)
-    return score, f"variation {cv:.2f} across {len(lens)} sentences (want 0.55+)"
+    score = scale(cv, human=0.60, machine=0.20)   # подогнано вручную под русский, корпусом не мерилось
+    return score, f"разброс {cv:.2f} на {len(lens)} предложениях (нужно 0,5+)"
 
 
 def check_specificity(text):
-    """Numbers, names and concrete nouns. Slop is abstract."""
+    """Числа, имена, конкретные вещи. Штампы абстрактны."""
     w = words(text)
     if len(w) < 25:
-        return 50.0, "too short to judge"
+        return 50.0, "слишком коротко для оценки"
     per100 = 100 / len(w)
-    hits = len(NUMBERS.findall(text)) + len(set(PROPER.findall(text)))
+    hits = (len(NUMBERS.findall(text)) + len(SPOKEN_NUMBERS.findall(text))
+            + len(set(PROPER.findall(text))))
     density = hits * per100
     score = scale(density, human=6.0, machine=0.5)
-    return score, f"{hits} concrete markers, {density:.1f} per 100 words (want 4+)"
+    return score, f"конкретики: {hits}, {density:.1f} на 100 слов (нужно 4+)"
 
 
 def check_slop(text, lex):
-    """Stock vocabulary density against the lexicon."""
+    """Плотность штампов по словарю."""
     w = words(text)
     if not w:
-        return 50.0, "empty"
+        return 50.0, "пусто"
     hits, found = 0, []
     for entry in lex["words"] + lex["phrases"]:
-        pattern = re.compile(r"\b" + re.escape(entry["find"]).replace(r"\ ", r"\s+") + r"\b",
-                             re.IGNORECASE)
-        n = len(pattern.findall(text))
+        n = len(term_pattern(entry["find"]).findall(text))
         if n:
             hits += n
             found.append(entry["find"])
     density = hits * 100 / len(w)
     score = scale(density, human=0.0, machine=4.0)
-    detail = f"{hits} stock terms, {density:.1f} per 100 words"
+    detail = f"штампов: {hits}, {density:.1f} на 100 слов"
     if found:
         detail += " (" + ", ".join(sorted(found)[:4]) + (", ..." if len(found) > 4 else "") + ")"
     return score, detail
 
 
 def check_fingerprint(text):
-    """Characters a phone keyboard does not produce."""
+    """Символы, которых не даёт клавиатура телефона."""
     invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
     em = text.count("—")
-    curly = sum(text.count(c) for c in "‘’“”")
+    curly = sum(text.count(c) for c in "‘’“”„")
     ellip = text.count("…")
-    nbsp = sum(text.count(c) for c in "   ")
-    total = invisible * 4 + em * 2 + curly + ellip + nbsp
+    nbsp = sum(text.count(c) for c in "    ")
+    # Длинное тире в русском бывает нужно по правилам, поэтому весит меньше,
+    # чем в английской версии. Ёлочки «» не считаются вовсе.
+    total = invisible * 4 + em * 1 + curly + ellip + nbsp
     per1k = total * 1000 / max(len(text), 1)
     score = scale(per1k, human=0.0, machine=12.0)
-    detail = (f"{invisible} invisible, {em} em dash, {curly} curly quote, "
-              f"{ellip} ellipsis, {nbsp} hard space")
+    detail = (f"невидимых {invisible}, длинных тире {em}, английских кавычек {curly}, "
+              f"многоточий одним знаком {ellip}, неразрывных пробелов {nbsp}")
     return score, detail
 
 
 def check_voice(text, lex):
-    """Contractions, person, and the shapes models default to."""
+    """Разговорные слова, лицо и построения, к которым тянется модель."""
     w = words(text)
     if len(w) < 25:
-        return 50.0, "too short to judge"
+        return 50.0, "слишком коротко для оценки"
     per100 = 100 / len(w)
-    contractions = len(CONTRACTIONS.findall(text)) * per100
+    colloquial = len(COLLOQUIAL.findall(text)) * per100
     person = len(PRONOUNS.findall(text)) * per100
     tells = 0
     names = []
@@ -138,34 +159,35 @@ def check_voice(text, lex):
             names.append(s["id"])
     bullets = [len(b.split()) for b in re.findall(r"(?m)^\s*[-*•]\s+(.+)$", text)]
     uniform = (len(bullets) >= 3 and statistics.pstdev(bullets) < 1.6)
-    score = (scale(contractions, human=3.0, machine=0.0) * 0.35
+    score = (scale(colloquial, human=3.0, machine=0.0) * 0.35
              + scale(person, human=8.0, machine=1.0) * 0.35
              + clamp(100 - tells * 22) * 0.30)
     if uniform:
         score -= 12
         names.append("uniform-bullets")
-    detail = (f"{contractions:.1f} contractions, {person:.1f} personal pronouns "
-              f"per 100 words, {tells} structural tell(s)")
+    detail = (f"{colloquial:.1f} разговорных слов, {person:.1f} личных местоимений "
+              f"на 100 слов, построений: {tells}")
     if names:
         detail += " [" + ", ".join(names[:4]) + "]"
     return clamp(score), detail
 
 
-CHECKS = ["BURSTINESS", "SPECIFICITY", "SLOP DENSITY", "FINGERPRINT", "VOICE"]
+CHECKS = ["РИТМ", "КОНКРЕТИКА", "ШТАМПЫ", "ОТПЕЧАТОК", "ГОЛОС"]
 
 
 def run(text, lex):
-    results = {}
-    results["BURSTINESS"] = check_burstiness(text)
-    results["SPECIFICITY"] = check_specificity(text)
-    results["SLOP DENSITY"] = check_slop(text, lex)
-    results["FINGERPRINT"] = check_fingerprint(text)
-    results["VOICE"] = check_voice(text, lex)
+    results = {
+        "РИТМ": check_burstiness(text),
+        "КОНКРЕТИКА": check_specificity(text),
+        "ШТАМПЫ": check_slop(text, lex),
+        "ОТПЕЧАТОК": check_fingerprint(text),
+        "ГОЛОС": check_voice(text, lex),
+    }
     scores = [results[c][0] for c in CHECKS]
-    # The weakest check drags the verdict: a detector only needs one signal.
+    # Самая слабая проверка тянет вердикт вниз: детектору хватает одного сигнала.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4
-    verdict = "PASS" if overall >= 70 and min(scores) >= 55 else (
-        "REVIEW" if overall >= 50 else "FLAGGED")
+    verdict = "ПРОШЁЛ" if overall >= 70 and min(scores) >= 55 else (
+        "ПРОВЕРЬ" if overall >= 50 else "ПОХОЖ НА ИИ")
     return results, overall, verdict
 
 
@@ -175,25 +197,25 @@ def bar(score, width=24):
 
 
 def render(results, overall, verdict, label=None, out=sys.stdout):
-    title = "AI DETECTION PANEL" + (f"  -  {label}" if label else "")
+    title = "ПРОВЕРКА НА ИИ" + (f"  -  {label}" if label else "")
     print("\n" + title, file=out)
     print("=" * max(len(title), 62), file=out)
     for name in CHECKS:
         score, detail = results[name]
-        print(f"  {name:<13} {bar(score)} {score:5.1f}", file=out)
-        print(f"  {'':<13} {detail}", file=out)
+        print(f"  {name:<12} {bar(score)} {score:5.1f}", file=out)
+        print(f"  {'':<12} {detail}", file=out)
     print("-" * 62, file=out)
-    print(f"  {'HUMAN SCORE':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
-    if verdict != "PASS":
+    print(f"  {'ЧЕЛОВЕЧНОСТЬ':<12} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
+    if verdict != "ПРОШЁЛ":
         weakest = min(CHECKS, key=lambda c: results[c][0])
-        print(f"\n  Weakest signal: {weakest}. Fix that first.", file=out)
+        print(f"\n  Слабее всего: {weakest}. Начни с этого.", file=out)
     print("", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Score how machine-written a draft looks.")
-    ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
-    ap.add_argument("compare", nargs="?", help="second file, to show before/after")
+    ap = argparse.ArgumentParser(description="Насколько текст похож на машинный.")
+    ap.add_argument("input", nargs="?", default="-", help="файл или - для stdin")
+    ap.add_argument("compare", nargs="?", help="второй файл, чтобы показать до и после")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--lexicon", default=LEX)
     args = ap.parse_args()
@@ -216,7 +238,7 @@ def main():
         })
 
     if args.json:
-        print(json.dumps(payload if args.compare else payload[0], indent=2))
+        print(json.dumps(payload if args.compare else payload[0], indent=2, ensure_ascii=False))
         return
 
     for (name, text), p in zip(targets, payload):
@@ -228,7 +250,7 @@ def main():
         print(f"  {a['human_score']:.1f} {a['verdict']}  ->  "
               f"{b['human_score']:.1f} {b['verdict']}   ({delta:+.1f})\n")
 
-    sys.exit(0 if payload[-1]["verdict"] == "PASS" else 1)
+    sys.exit(0 if payload[-1]["verdict"] == "ПРОШЁЛ" else 1)
 
 
 if __name__ == "__main__":

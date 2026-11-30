@@ -1,111 +1,126 @@
 ---
 name: ig-human
 description: >-
-  Strip the machine fingerprint out of any draft - em dashes, AI slop words,
-  invisible watermark characters - and score it against a five-check detection
-  panel before it goes out. Use whenever text needs to sound human, when the
-  user says humanize, "does this sound like AI", "remove the em dashes",
-  "de-slop this", "this sounds like ChatGPT", or before any caption, script,
-  comment, reply or DM is shown to the user.
+  Убирает машинный отпечаток из любого черновика на русском: штампы ИИ,
+  канцелярит, лишние тире, невидимые символы-метки, и оценивает текст по
+  пяти проверкам до публикации. Use whenever текст должен звучать
+  по-человечески, когда пользователь говорит «очеловечь», «звучит как ИИ?»,
+  «убери тире», «убери штампы», «звучит как ChatGPT», и перед тем как
+  показывать пользователю любую подпись, сценарий, комментарий, ответ или
+  сообщение в директ.
 ---
 
 # ig-human
 
-Two tools live in this folder and they both actually run. Use them. Do not
-eyeball this.
+В папке две утилиты, и обе работают. Пользуйся ими. Не оценивай на глаз.
 
 ```bash
-python3 humanize.py draft.txt --report        # clean it, show what changed
-python3 detect.py draft.txt                    # score it, five checks
-python3 detect.py before.txt after.txt         # prove the delta
+python3 humanize.py draft.txt --report        # очистить и показать, что изменилось
+python3 detect.py draft.txt                    # оценить по пяти проверкам
+python3 detect.py before.txt after.txt         # показать разницу до и после
 ```
 
-Both read `slop.json`: 154 stock words and phrases with plain-English
-replacements, 18 invisible character classes, 11 typographic substitutions and
-16 structural tells. The last block of each list is Instagram-specific, the
-vocabulary that only shows up in captions and voiceovers. It is meant to be
-edited. If the user has a word they always use that the lexicon strips, take it
-out of the file.
+Обе читают `slop.json`: около 175 русских штампов и оборотов с простыми
+заменами, 18 классов невидимых символов, 12 типографских замен и 16 признаков
+построения. Последний блок каждого списка — штампы именно Instagram, которые
+встречаются в подписях и закадровом тексте. Словарь нужно править под себя:
+если пользователь всегда говорит слово, которое словарь вычищает, убери его
+из файла.
 
-## Why this matters more on Instagram than it looks
+## Чем русский отличается от английского
 
-Captions are short and scripts get said out loud. A written-sounding line in a
-600-character caption is a larger share of the text than the same line in an
-essay, and a voiceover that nobody could say naturally is obvious in the first
-take. The tell here is not a detector flagging the post. The tell is a person
-scrolling past something that reads like a brand, or a creator stumbling over
-their own script.
+- **Тире в русском нужно по грамматике** («Москва — столица»), поэтому оно не
+  меняется на запятую, как в английской версии, а превращается в обычный
+  дефис с пробелами, как печатают на телефоне. Отдельно помечается, если тире
+  стоит почти в каждом предложении: так пишет модель, а не человек.
+- **Ёлочки «» — нормальная русская кавычка** и не считаются отпечатком.
+  Английские “лапки” считаются.
+- **Падежи и род.** «Уникальный», «ключевая», «является» нельзя заменить
+  одним словом на все случаи, поэтому такие слова не меняются, а помечаются
+  для ручной правки (в словаре у них `"replace": null`).
+- **Вместо английских сокращений** (it's, don't) живой голос меряется
+  разговорными словами: ну, же, ведь, вот, прям, кстати.
 
-## What gets fixed automatically
+## Почему в Instagram это важнее, чем кажется
 
-**1. Invisible characters.** Zero-width spaces and joiners, word joiners, soft
-hyphens, byte-order marks, Unicode tag characters, invisible separators,
-non-breaking and narrow spaces. A keyboard does not produce these. They survive
-copy-paste, they are invisible in every editor, and they are the most
-mechanical thing in generated text. `humanize.py` deletes every one, including
-any remaining Unicode format character it does not have a name for.
+Подписи короткие, а сценарии произносят вслух. Книжная фраза в подписи на
+600 знаков — бо́льшая доля текста, чем та же фраза в статье, а закадровый
+текст, который нельзя сказать естественно, слышен с первого дубля. Выдаёт
+здесь не детектор. Выдаёт человек, который пролистывает то, что читается как
+бренд, или автор, который спотыкается о собственный сценарий.
 
-**2. Typography.** Em dash to comma, en dash to hyphen, curly quotes to
-straight, ellipsis to three dots, bullet character to hyphen. The em dash pass
-is the one that matters: it collapses the dash to a comma and then cleans up
-the double punctuation and orphaned periods that leaves behind.
+## Что исправляется автоматически
 
-**3. The slop lexicon.** delve, leverage, robust, seamless, crucial, testament
-to, "in today's fast-paced world", plus the Instagram block: "stop scrolling",
-"in today's video", "follow for more", "tag someone who needs this", "the
-algorithm loves", "run don't walk". Each swapped for a plain word or deleted,
-with capitalisation preserved and URLs left untouched.
+**1. Невидимые символы.** Пробелы и соединители нулевой ширины, мягкие
+переносы, BOM, теги Unicode, невидимые разделители, неразрывные и узкие
+пробелы. Клавиатура их не печатает. Они переживают копирование и невидимы в
+любом редакторе. `humanize.py` удаляет все, включая любой оставшийся
+форматирующий символ Unicode без названия.
 
-## What does NOT get fixed automatically
+**2. Типографика.** Длинное тире в дефис с пробелами, среднее тире в дефис,
+английские кавычки в прямые, многоточие одним знаком в три точки, маркер
+списка в дефис.
 
-Structural tells get **flagged, not rewritten**, because changing the shape of
-a sentence needs judgement:
+**3. Словарь штампов.** «Погрузимся в», «в современном мире», «стоит
+отметить, что», «играет ключевую роль», «вывести на новый уровень»,
+«данный», «осуществлять», плюс блок Instagram: «не листай», «в этом видео»,
+«подписывайся, чтобы не пропустить», «сохраняй, чтобы не потерять»,
+«алгоритм любит», «залететь в реки». Каждый меняется на простое слово или
+удаляется, заглавная буква сохраняется, ссылки не трогаются.
 
-- "It's not just X, it's Y" and "not only X but also Y"
-- Rule-of-three triads
-- Rhetorical one-word question lines: "The result?"
-- The video preamble: "in this video I'm going to show you"
-- Emoji bullet lists
-- Three or more shouted words in a row
-- Hashtag walls
-- Reflex bait: "follow for more", "tag someone who", "double tap if"
+## Что НЕ исправляется автоматически
 
-That list is your job. Rewrite each flagged line by hand, keeping the meaning,
-then re-run `detect.py`. This is the part that moves the score from REVIEW to
-PASS, and it is the part a script cannot do.
+Признаки построения **помечаются, но не переписываются**: чтобы поменять
+форму предложения, нужно суждение.
 
-## The five checks
+- «Это не просто X, а Y», «не только X, но и Y», «дело не в X, а в Y»
+- Тройки «X, Y и Z.»
+- Риторическая строка из одного слова: «Результат?»
+- Разгон: «в этом видео я покажу»
+- Списки на эмодзи
+- Три и больше слов подряд капсом
+- Стена хэштегов
+- Просьбы на автомате: «подписывайся, чтобы не пропустить», «отметь друга,
+  которому», «ставь лайк, если»
+- Тире почти в каждом предложении, предложения одной длины
 
-`detect.py` scores five signals 0-100, higher is more human:
+Этот список — твоя работа. Перепиши каждую помеченную строку руками, сохранив
+смысл, и снова запусти `detect.py`. Именно это двигает оценку с ПРОВЕРЬ до
+ПРОШЁЛ, и это то, чего скрипт не умеет.
 
-| check | what it measures | machine looks like |
+## Пять проверок
+
+`detect.py` оценивает пять сигналов от 0 до 100, больше — человечнее:
+
+| проверка | что меряет | как выглядит машина |
 | --- | --- | --- |
-| BURSTINESS | sentence-length variation | every sentence the same length |
-| SPECIFICITY | numbers, names, concrete markers per 100 words | abstract nouns, no figures |
-| SLOP DENSITY | lexicon hits per 100 words | stock vocabulary |
-| FINGERPRINT | invisible chars, em dashes, curly quotes per 1k chars | typographically perfect |
-| VOICE | contractions, person, structural tells | no contractions, staged reveals |
+| РИТМ | разброс длины предложений | все предложения одной длины |
+| КОНКРЕТИКА | числа, имена, конкретика на 100 слов | абстрактные слова, нет цифр |
+| ШТАМПЫ | попадания в словарь на 100 слов | готовые обороты |
+| ОТПЕЧАТОК | невидимые символы, тире, английские кавычки на 1000 знаков | типографски идеально |
+| ГОЛОС | разговорные слова, лицо, признаки построения | нет «ну» и «же», постановочные разоблачения |
 
-The verdict weights the mean at 60% and the **weakest single check** at 40%,
-because one signal is enough. PASS needs an overall of 70+ with no check
-below 55.
+Вердикт берёт среднее с весом 60% и **самую слабую проверку** с весом 40%:
+одного сигнала достаточно. ПРОШЁЛ — общий балл 70+ и ни одной проверки ниже 55.
 
-## Say this honestly
+## Скажи это честно
 
-These are five local heuristics modelled on the signals public detectors key
-on. They run entirely on the user's machine and nothing is uploaded. They are
-**not** GPTZero, Originality, Copyleaks, Winston or Turnitin, they do not call
-those APIs, and they cannot promise those verdicts. Fixing what they measure
-does tend to move those numbers, because they are measuring the same underlying
-things. That is the claim. Do not make a bigger one on the user's behalf, and
-do not tell a user their text is undetectable.
+Это пять локальных эвристик по тем же сигналам, на которые смотрят публичные
+детекторы. Работают целиком на компьютере пользователя, ничего не
+отправляют. Это **не** GPTZero, Originality, Copyleaks, Winston, Turnitin или
+«Антиплагиат», их API не вызываются, их вердикт не обещается. Пороги русской
+версии подогнаны вручную на примерах, корпусом пока не мерились. Исправление
+того, что они меряют, обычно двигает и цифры детекторов, потому что меряется
+одно и то же. Это всё утверждение. Не делай больше от имени пользователя и не
+говори ему, что текст «не определяется».
 
-## Order of operations
+## Порядок
 
 1. `humanize.py draft.txt -o clean.txt --report`
-2. Read the structural flags. Rewrite those lines yourself.
-3. `detect.py draft.txt clean.txt` to show the before and after.
-4. If the verdict is not PASS, fix the weakest check named in the output and go
-   again. Two rounds is normal. Five means the draft was written by formula,
-   and the fix is a different draft, not more passes.
-5. Show the user the cleaned text and the score. Never the score alone.
+2. Прочитай пометки: штампы на ручную правку и построения. Перепиши эти
+   строки сам.
+3. `detect.py draft.txt clean.txt` — показать до и после.
+4. Если не ПРОШЁЛ, исправь самую слабую проверку из вывода и повтори. Два
+   круга — норма. Пять значит, что черновик написан по шаблону, и нужен
+   другой черновик, а не ещё проходы.
+5. Покажи пользователю очищенный текст и оценку. Никогда не одну оценку.

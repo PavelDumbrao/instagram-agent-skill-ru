@@ -1,31 +1,29 @@
 #!/usr/bin/env python3
 """
-hookscore.py - score the first line of a Reel on the five things strong hooks
-have in common, and rank a batch of them against each other.
+hookscore.py - оценка первой фразы рилса по пяти свойствам сильного крючка
+и сравнение нескольких вариантов между собой. Русская версия.
 
-What this is:  five local heuristics, computed on your machine from the text
-alone. They measure properties that hooks which hold attention tend to share -
-a length you can say in under three seconds, a concrete marker, something at stake,
-the payload at the front rather than the back, and a viewer to aim it at.
+Что это: пять локальных эвристик, считаются на твоём компьютере только по
+тексту. Они меряют свойства, общие для крючков, которые держат внимание:
+длина, которую можно сказать меньше чем за три секунды, конкретика, ставка,
+главное слово в начале фразы, а не в конце, и зритель, к которому обращаются.
 
-What this is NOT:  a view predictor. It was tested against 74 real short-form
-hooks, transcribed from the first three seconds of the top eight and bottom
-eight performers on five channels. Separating a real hook from a deliberately
-bad one it does well: AUC 0.83, and 9 of 10 written-to-be-bad hooks scored
-below the real median. Separating a good creator's hits from that same
-creator's misses it barely does at all: AUC 0.56, where 0.50 is a coin flip.
+Чем это НЕ является: предсказателем просмотров. Автор оригинала проверял
+английскую версию на 74 настоящих крючках: плохой крючок от нормального она
+отличает хорошо (AUC 0,83), а хит автора от его же провала почти никак
+(AUC 0,56, где 0,50 — подбрасывание монетки). Русскую версию на корпусе пока
+никто не мерил: словари и пороги перенесены и подогнаны под русскую речь.
 
-So use it for what it measured well. It catches greetings, preambles, hooks
-with nothing concrete in them and hooks that take five seconds to say. It will
-not tell you which of two decent hooks will travel, and nothing that reads text
-can, because that is decided by your face, your edit, your audio and who
-Instagram shows it to. Trust the retention graph over this script.
+Используй по назначению: ловить приветствия, разгон, крючки без конкретики
+и крючки, которые говорятся пять секунд. Какой из двух нормальных крючков
+полетит, текст не скажет: это решают лицо, монтаж, звук и кому Instagram
+покажет ролик. Верь графику удержания больше, чем этому скрипту.
 
-Each check returns 0 to 100. Higher is better.
+Каждая проверка даёт от 0 до 100, больше — лучше.
 
-Usage
-  python3 hookscore.py hooks.txt              # one hook per line, ranked
-  python3 hookscore.py --hook "I lost $18,000 on one missing contract."
+Запуск
+  python3 hookscore.py hooks.txt              # по одному крючку в строке, рейтинг
+  python3 hookscore.py --hook "180 000 рублей мне стоил один пункт в договоре."
   pbpaste | python3 hookscore.py -
   python3 hookscore.py hooks.txt --json
 """
@@ -36,76 +34,81 @@ import re
 import statistics
 import sys
 
-WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+# Слово: кириллица, латиница, цифры, знаки денег и процента.
+WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё0-9$₽€%'’-]+")
 NUMBER_RE = re.compile(
-    r"\$\s?\d[\d,]*(?:\.\d+)?"                       # money, whole
-    r"|\b\d[\d,]*(?:\.\d+)?\s?"                      # a figure, with or
-    r"(?:%|k\b|x\b|hrs?\b|hours?\b|mins?\b|minutes?\b"  # without a unit
-    r"|days?\b|weeks?\b|months?\b|years?\b)?",
+    r"[$€]\s?\d[\d\s,]*(?:\.\d+)?"                         # $500, € 20
+    r"|\b\d[\d,.]*(?:\s?(?:%|₽|\$|руб\w*|тыс\w*|млн|млрд|к\b|х\b|x\b"
+    r"|час\w*|мин\w*|сек\w*|дн\w*|день|недел\w*|месяц\w*|лет|год\w*))?",
     re.IGNORECASE)
-PROPER_RE = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}\b")
+# Имя собственное: заглавная буква не в начале фразы (кириллица или латиница).
+PROPER_RE = re.compile(r"(?<!^)(?<![.!?]\s)\b(?:[A-ZА-ЯЁ][a-zа-яё]{2,}|[A-Z]{2,}[a-z]*|[А-ЯЁ]{2,})\b")
 HASHTAG_RE = re.compile(r"(?:^|\s)#\w+")
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
 
-# Spoken hooks say their numbers out loud. "Zero dollars" and "twenty grand"
-# are as concrete as "$0" and "$20,000", and counting only digits missed them.
-# "one" and "first" are deliberately absent: they are filler far more often
-# than they are a quantity.
-SPOKEN_NUMBERS = {
-    "zero", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten", "eleven", "twelve", "fifteen", "twenty", "thirty", "forty", "fifty",
-    "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million",
-    "billion", "dozen", "half", "twice", "triple",
-}
-MONEY_WORDS = {
-    "dollars", "dollar", "bucks", "grand", "percent", "cents",
-    "millionaire", "billionaire", "revenue", "profit", "salary", "rent",
-}
+# Сказанные вслух числа так же конкретны, как цифры. Основы слов, чтобы
+# ловить падежи: «тридцати», «пятьсот», «тысяч», «миллиона».
+# «Один» и «первый» нарочно нет: гораздо чаще это связка, а не количество.
+SPOKEN_NUMBER_STEMS = (
+    "ноль", "нул", "два", "две", "двух", "три", "трёх", "трех", "четыр", "пят",
+    "шест", "сем", "восем", "девят", "десят", "одиннадц", "двенадц", "пятнадц",
+    "двадцат", "тридцат", "сорок", "пятьдесят", "шестьдесят", "сто", "двест",
+    "трист", "пятьсот", "тысяч", "миллион", "миллиард", "полтор", "половин",
+    "вдвое", "втрое", "дважды", "трижды", "десяток", "десятк", "дюжин",
+)
+MONEY_STEMS = (
+    "рубл", "руб", "бакс", "доллар", "евро", "процент", "косар", "штук",
+    "лям", "выручк", "прибыл", "зарплат", "аренд", "оборот", "чек", "доход",
+)
+# Короткие основы, которые иначе ловят лишнее («сто» → «стоп», «сем» → «семья»).
+STEM_EXACT = {"сто", "сем", "чек", "руб", "три", "два", "две", "пят"}
 
-# Words that put something on the line. A hook with none of these is a
-# statement; a hook with one is a reason to keep watching.
-STAKES = {
-    "stop", "never", "wrong", "mistake", "mistakes", "lost", "lose", "losing",
-    "cost", "costs", "broke", "broken", "failed", "failure", "fail", "nobody",
-    "no", "not", "don't", "dont", "doesn't", "didn't", "can't", "won't",
-    "quit", "quitting", "fired", "deleted", "delete", "killed", "kills", "kill",
-    "replaced", "replaces", "cut", "beat", "free", "paid", "charged", "hired",
-    "saved", "first",
-    "banned", "illegal", "worst", "hate", "hated", "wasted", "waste", "scam",
-    "lie", "lied", "lying", "truth", "secret", "hidden", "stole", "stolen",
-    "before", "until", "instead", "but", "except", "unless", "problem",
-    "risk", "danger", "warning", "regret", "wish", "should", "shouldn't",
-    "still", "already", "only", "without", "versus", "vs", "actually",
-}
+# Слова, которые ставят что-то на кон. Фраза без них — утверждение,
+# с одним — причина смотреть дальше. Основы, чтобы ловить формы.
+STAKES_STEMS = (
+    "стоп", "хватит", "никогда", "ошиб", "потер", "проиг", "слил", "слива",
+    "стоил", "стоит", "провал", "никто", "нельзя", "бросил", "бросай",
+    "уволи", "удали", "удалил", "убил", "убива", "замени", "бесплатн",
+    "заплати", "плати", "переплат", "сэконом", "сберег", "запрет", "забан", "бан",
+    "худш", "ненави", "впустую", "развод", "обман", "врут", "враньё", "вран",
+    "правд", "секрет", "скрыва", "скрыт", "украл", "укради", "кража",
+    "вместо", "кроме", "проблем", "риск", "опасн", "пожалел", "жалею",
+    "должен", "должна", "уже", "только", "против", "реально", "провалил",
+    "зря", "минус", "долг", "штраф", "блок", "отказ", "сгорел", "выгор",
+)
+STAKES_WORDS = {"не", "нет", "ни", "но", "без", "пока", "до", "vs", "зато", "хотя", "раньше", "теперь"}
 
-# Openers that spend the first second saying nothing.
+# Начала, которые тратят первую секунду впустую.
 WEAK_OPENERS = [
-    "so", "ok", "okay", "hey", "hi", "hello", "guys", "yo", "alright",
-    "welcome", "today", "basically", "honestly", "look", "listen", "um",
-    "just", "let", "lets", "let's", "i wanted", "i want", "one of",
-    "have you", "did you", "do you", "are you", "in this", "in today",
-    "the thing", "a lot", "there is", "there are", "this is", "it is",
-    "as a", "when it", "if you've", "you know",
+    "итак", "так вот", "ну", "короче", "привет", "всем привет", "здравствуйте",
+    "ребята", "ребят", "друзья", "дорогие", "сегодня", "в этом", "в сегодняшнем",
+    "давайте", "давай", "хочу", "я хочу", "я бы хотел", "один из", "одна из",
+    "вы знали", "знаешь", "а вы", "а ты знал", "это", "есть такая", "когда речь",
+    "как известно", "слушай", "смотрите что", "всем", "хай", "добрый",
+    "в общем", "кстати", "честно говоря", "мы все", "многие",
 ]
 
-# Imperatives that earn the front position.
+# Повелительные формы, которым место в начале.
 IMPERATIVES = {
-    "stop", "steal", "copy", "delete", "try", "watch", "read", "save",
-    "use", "build", "make", "write", "send", "take", "start", "quit",
-    "never", "always", "don't", "dont", "do", "put", "run", "check",
+    "хватит", "стоп", "перестань", "перестаньте", "забирай", "забирайте",
+    "укради", "кради", "копируй", "сохрани", "сохраняй", "удали", "удаляй",
+    "попробуй", "смотри", "смотрите", "посмотри", "сделай", "напиши", "пиши",
+    "используй", "начни", "брось", "никогда", "всегда", "возьми", "проверь",
+    "запомни", "повтори", "не", "открой", "поставь", "выкинь", "забудь",
 }
 
 DEALBREAKERS = [
-    (re.compile(r"(?i)^\s*(?:stop scrolling|don'?t scroll)"),
-     "Opens with \"stop scrolling\". Asking for attention proves you have not earned it."),
-    (re.compile(r"(?i)\b(?:in (?:this|today'?s) (?:video|reel)|i'?m going to show you|i'?ll show you how)\b"),
-     "Video preamble. Delete it and open on the payoff."),
-    (re.compile(r"(?i)^\s*(?:hey |hi |what'?s up |welcome )"),
-     "Greeting. Nobody came to the feed to be greeted."),
+    (re.compile(r"(?i)^\s*(?:стоп,? не листай|не листай|не пролистывай|подожди,? не листай|остановись)"),
+     "Начинается с «не листай». Просьба о внимании доказывает, что ты его не заработал."),
+    (re.compile(r"(?i)\b(?:в (?:этом|сегодняшнем) (?:видео|ролике|рилсе)|сегодня я (?:расскажу|покажу)|"
+                r"сейчас я (?:расскажу|покажу)|я (?:вам |тебе )?(?:расскажу|покажу),? как)\b"),
+     "Разгон «в этом видео я покажу». Удали и начни сразу с результата."),
+    (re.compile(r"(?i)^\s*(?:привет|всем привет|здравствуйте|добрый (?:день|вечер)|хай|ребят[аы]?,|друзья,)"),
+     "Приветствие. В ленту никто не пришёл за приветствием."),
     (HASHTAG_RE,
-     "Hashtag in the hook. Hashtags belong at the bottom of the caption, if anywhere."),
+     "Хэштег в крючке. Хэштегам место внизу подписи, если вообще где-то."),
     (EMOJI_RE,
-     "Emoji in the hook. On-screen text at hook size has room for words or for an emoji, not both."),
+     "Эмодзи в крючке. В надписи размера крючка есть место либо для слов, либо для эмодзи, не для того и другого."),
 ]
 
 
@@ -114,121 +117,145 @@ def clamp(n):
 
 
 def words(text):
-    # "$18,000" is one word when it is spoken, so it is one word here too.
-    return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
+    # «18 000» и «18,000» говорятся одним числом, поэтому и здесь это одно слово.
+    text = re.sub(r"(?<=\d)[\s  ,](?=\d{3}\b)", "", text)
+    return WORD_RE.findall(text)
+
+
+def has_stem(word, stems):
+    w = word.lower().replace("ё", "е")
+    for s in stems:
+        s2 = s.replace("ё", "е")
+        if s in STEM_EXACT:
+            if w == s2:
+                return True
+        elif w.startswith(s2):
+            return True
+    return False
+
+
+def is_number_word(w):
+    return has_stem(w, SPOKEN_NUMBER_STEMS) or has_stem(w, MONEY_STEMS)
+
+
+def is_stake(w):
+    low = w.lower()
+    return low in STAKES_WORDS or has_stem(low, STAKES_STEMS)
 
 
 def check_length(text):
-    """A hook has to land before the thumb moves. Roughly two seconds."""
+    """Крючок должен сработать раньше, чем двинется палец. Около двух секунд."""
     w = words(text)
     n = len(w)
-    secs = n / 2.75                      # ~165 words per minute, spoken
+    secs = n / 2.5                       # ~150 слов в минуту, русская речь
     chars = len(text.strip())
-    if 5 <= n <= 12:
+    # В русском нет артиклей, слова длиннее: та же фраза короче по словам.
+    if 4 <= n <= 10:
         score = 100.0
-    elif n < 5:
-        score = clamp(100 - (5 - n) * 20)
+    elif n < 4:
+        score = clamp(100 - (4 - n) * 22)
     else:
-        score = clamp(100 - (n - 12) * 11)
-    if chars > 60:                       # two lines of big on-screen text
+        score = clamp(100 - (n - 10) * 12)
+    if chars > 65:                       # две строки крупного текста на экране
         score -= 12
-    return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want 5-12 words)"
+    return clamp(score), f"{n} слов, {chars} знаков, ~{secs:.1f} с вслух (нужно 4–10 слов)"
 
 
 def check_specificity(text):
-    """One concrete thing beats three abstract ones."""
+    """Одна конкретная вещь лучше трёх абстрактных."""
     nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
     propers = set(PROPER_RE.findall(text))
-    low = [w.lower().strip("'’") for w in words(text)]
-    spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
+    spoken = [x for x in words(text) if not x[0].isdigit() and is_number_word(x)]
     hits = len(nums) + len(propers) + len(spoken)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
-    found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
-    return score, (f"{hits} concrete marker(s)" + (f": {found}" if found else
-                   " - no number, no name, nothing checkable"))
+    found = ", ".join(nums[:2] + sorted(propers)[:2] + [s.lower() for s in spoken[:2]])
+    return score, (f"конкретики: {hits}" + (f" ({found})" if found else
+                   " — ни числа, ни имени, нечего проверить"))
 
 
 def check_stakes(text):
-    """Tension, cost, negation. Something the viewer might lose."""
-    w = [x.lower().strip("'’") for x in words(text)]
-    hits = [x for x in w if x in STAKES]
-    markers = sorted(set(hits))
-    if re.search(r"\$\s?\d", text):
-        markers.append("a price")
+    """Напряжение, цена, отрицание. То, что зритель может потерять."""
+    markers = sorted({x.lower() for x in words(text) if is_stake(x)})
+    if re.search(r"\d[\d\s]*(?:₽|руб|\$)|[$€]\s?\d", text):
+        markers.append("цена")
     n = len(markers)
     score = {0: 20.0, 1: 70.0}.get(n, 100.0)
-    detail = f"{n} tension marker(s)" + (f": {', '.join(markers[:4])}" if markers else
-                                         " - nothing is at stake in this line")
+    detail = f"ставок: {n}" + (f" ({', '.join(markers[:4])})" if markers else
+                               " — в этой фразе ничего не стоит на кону")
     return clamp(score), detail
 
 
 def check_frontload(text):
-    """The interesting word cannot be in position nine."""
+    """Главное слово не может стоять девятым."""
     w = words(text)
     if not w:
-        return 0.0, "empty"
-    low = [x.lower().strip("'’") for x in w]
-    opener = " ".join(low[:2])
+        return 0.0, "пусто"
+    low = [x.lower() for x in w]
+    opener = " ".join(low[:3])
     penalty = 0
     hit_opener = None
     for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
+        if opener == weak or opener.startswith(weak + " ") or low[0] == weak:
             penalty, hit_opener = 30, weak
             break
     payload = None
-    for i, token in enumerate(low):
-        if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
-                or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
+    for i, token in enumerate(w):
+        if (is_stake(token) or is_number_word(token) or token[0].isdigit()
+                or token[0] in "$€" or (i and PROPER_RE.fullmatch(token))):
             payload = i
             break
     if payload is None:
         base = 30.0
-        where = "no payload word anywhere in the line"
+        where = "во фразе нет ни одного главного слова"
     elif payload <= 3:
         base = 100.0
-        where = f"payload at word {payload + 1}"
+        where = f"главное слово {payload + 1}-е"
     elif payload <= 6:
         base = 70.0
-        where = f"payload at word {payload + 1}, could move forward"
+        where = f"главное слово {payload + 1}-е, можно сдвинуть вперёд"
     else:
         base = 40.0
-        where = f"payload at word {payload + 1}, too late"
-    detail = where + (f"; weak opener \"{hit_opener}\"" if hit_opener else "")
+        where = f"главное слово {payload + 1}-е, слишком поздно"
+    detail = where + (f"; слабое начало «{hit_opener}»" if hit_opener else "")
     return clamp(base - penalty), detail
 
 
+YOU_RE = re.compile(r"(?i)\b(?:ты|тебя|тебе|тобой|твой|твоя|твоё|твое|твои|твоих|твоего|твоей|"
+                    r"вы|вас|вам|вами|ваш|ваша|ваше|ваши|ваших|вашего|вашей)\b")
+ME_RE = re.compile(r"(?i)\b(?:я|меня|мне|мной|мой|моя|моё|мое|мои|моих|мы|нас|нам|наш|наша|наше|наши)\b")
+
+
 def check_address(text):
-    """Aimed at one viewer, or floating in the air."""
-    low = text.lower()
-    w = [x.lower().strip("'’") for x in words(text)]
-    if re.search(r"\b(you|your|you're|youre|yourself)\b", low):
-        return 100.0, "speaks to the viewer"
+    """Обращено к одному зрителю или висит в воздухе."""
+    w = [x.lower() for x in words(text)]
+    if YOU_RE.search(text):
+        return 100.0, "обращено к зрителю"
     if w and w[0] in IMPERATIVES:
-        return 90.0, f"imperative opener (\"{w[0]}\")"
-    if re.search(r"\b(i|my|me|we|our)\b", low):
-        return 70.0, "first person, no viewer named"
-    return 35.0, "third person, nobody in the room"
+        return 90.0, f"начинается с повелительного «{w[0]}»"
+    if ME_RE.search(text):
+        return 70.0, "от первого лица, зритель не назван"
+    return 35.0, "третье лицо, в комнате никого"
 
 
-CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
+CHECKS = ["ДЛИНА", "КОНКРЕТИКА", "СТАВКА", "НАЧАЛО", "ОБРАЩЕНИЕ"]
 
 
 def run(text):
     results = {
-        "LENGTH": check_length(text),
-        "SPECIFICITY": check_specificity(text),
-        "STAKES": check_stakes(text),
-        "FRONTLOAD": check_frontload(text),
-        "ADDRESS": check_address(text),
+        "ДЛИНА": check_length(text),
+        "КОНКРЕТИКА": check_specificity(text),
+        "СТАВКА": check_stakes(text),
+        "НАЧАЛО": check_frontload(text),
+        "ОБРАЩЕНИЕ": check_address(text),
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
     scores = [results[c][0] for c in CHECKS]
-    # The weakest property caps the hook, same logic as detect.py: one bad
-    # property is enough for the thumb to keep moving.
-    overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4 - len(flags) * 15
+    # Самое слабое свойство тянет крючок вниз, как в detect.py: одного плохого
+    # свойства хватает, чтобы палец листал дальше.
+    overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4 - len(flags) * 20
     overall = clamp(overall)
-    verdict = "STRONG" if overall >= 70 and min(scores) >= 55 and not flags else (
-        "OK" if overall >= 50 else "WEAK")
+    verdict = "СИЛЬНЫЙ" if overall >= 70 and min(scores) >= 55 and not flags else (
+        "НОРМ" if overall >= 50 else "СЛАБЫЙ")
     return results, overall, verdict, flags
 
 
@@ -238,40 +265,39 @@ def bar(score, width=24):
 
 
 def render_one(text, results, overall, verdict, flags, out=sys.stdout):
-    print("\nHOOK SCORE", file=out)
+    print("\nОЦЕНКА КРЮЧКА", file=out)
     print("=" * 62, file=out)
-    print(f"  \"{text.strip()}\"\n", file=out)
+    print(f"  «{text.strip()}»\n", file=out)
     for name in CHECKS:
         score, detail = results[name]
-        print(f"  {name:<13} {bar(score)} {score:5.1f}", file=out)
-        print(f"  {'':<13} {detail}", file=out)
+        print(f"  {name:<11} {bar(score)} {score:5.1f}", file=out)
+        print(f"  {'':<11} {detail}", file=out)
     print("-" * 62, file=out)
-    print(f"  {'HOOK SCORE':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
+    print(f"  {'ИТОГ':<11} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
     for f in flags:
-        print(f"\n  DEALBREAKER  {f}", file=out)
-    if verdict != "STRONG":
+        print(f"\n  СТОП-ФАКТОР  {f}", file=out)
+    if verdict != "СИЛЬНЫЙ":
         weakest = min(CHECKS, key=lambda c: results[c][0])
-        print(f"\n  Weakest property: {weakest}. Fix that one and re-run.", file=out)
+        print(f"\n  Слабее всего: {weakest}. Исправь это и запусти снова.", file=out)
     print("", file=out)
 
 
 def render_table(rows, out=sys.stdout):
-    print("\nHOOK RANKING\n" + "=" * 78, file=out)
+    print("\nРЕЙТИНГ КРЮЧКОВ\n" + "=" * 78, file=out)
     for i, r in enumerate(rows, 1):
         mark = "->" if i == 1 else "  "
-        hook = r["hook"] if len(r["hook"]) <= 62 else r["hook"][:59] + "..."
-        print(f"{mark} {r['score']:5.1f} {r['verdict']:<7} {hook}", file=out)
-        print(f"        weakest: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
+        hook = r["hook"] if len(r["hook"]) <= 60 else r["hook"][:57] + "..."
+        print(f"{mark} {r['score']:5.1f} {r['verdict']:<8} {hook}", file=out)
+        print(f"        слабее всего: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
         for f in r["flags"]:
-            print(f"        dealbreaker: {f}", file=out)
-    print("\nShoot the top one. If the top one is under 50, none of these are the hook.\n",
-          file=out)
+            print(f"        стоп-фактор: {f}", file=out)
+    print("\nСнимай первый. Если у первого меньше 50, крючка среди них нет.\n", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Score a Reel hook on five properties.")
-    ap.add_argument("input", nargs="?", default="-", help="file with one hook per line, or -")
-    ap.add_argument("--hook", help="score a single hook given on the command line")
+    ap = argparse.ArgumentParser(description="Оценка крючка рилса по пяти свойствам.")
+    ap.add_argument("input", nargs="?", default="-", help="файл, по одному крючку в строке, или -")
+    ap.add_argument("--hook", help="оценить один крючок из командной строки")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -281,7 +307,7 @@ def main():
         raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
         lines = [l.strip() for l in raw.splitlines() if l.strip()]
     if not lines:
-        print("nothing to score", file=sys.stderr)
+        print("нечего оценивать", file=sys.stderr)
         sys.exit(2)
 
     payload = []

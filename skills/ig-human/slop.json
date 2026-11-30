@@ -1,1025 +1,1130 @@
 {
-  "version": "1.0",
-  "note": "Lexicon used by humanize.py and detect.py. Replacements are plain-English and keep the sentence grammatical. The last block of each list is Instagram-specific: caption and voiceover slop that does not show up on other platforms. Edit freely - it is meant to be yours.",
+  "version": "1.0-ru",
+  "note": "Словарь для humanize.py и detect.py, русская версия. Замены простыми словами и не ломают грамматику. Где род и падеж не угадать (уникальный, ключевой, является), замена пустая (null): слово не меняется автоматически, а помечается для ручной правки. Последний блок каждого списка — штампы из Instagram, которых нет на других площадках. Правь свободно: словарь твой.",
   "invisible": [
     {
       "cp": "U+200B",
-      "name": "ZERO WIDTH SPACE",
+      "name": "ПРОБЕЛ НУЛЕВОЙ ШИРИНЫ",
       "action": "delete"
     },
     {
       "cp": "U+200C",
-      "name": "ZERO WIDTH NON-JOINER",
+      "name": "РАЗЪЕДИНИТЕЛЬ НУЛЕВОЙ ШИРИНЫ",
       "action": "delete"
     },
     {
       "cp": "U+200D",
-      "name": "ZERO WIDTH JOINER",
+      "name": "СОЕДИНИТЕЛЬ НУЛЕВОЙ ШИРИНЫ",
       "action": "delete"
     },
     {
       "cp": "U+2060",
-      "name": "WORD JOINER",
+      "name": "СОЕДИНИТЕЛЬ СЛОВ",
       "action": "delete"
     },
     {
       "cp": "U+FEFF",
-      "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+      "name": "НЕРАЗРЫВНЫЙ ПРОБЕЛ НУЛЕВОЙ ШИРИНЫ / BOM",
       "action": "delete"
     },
     {
       "cp": "U+00AD",
-      "name": "SOFT HYPHEN",
+      "name": "МЯГКИЙ ПЕРЕНОС",
       "action": "delete"
     },
     {
       "cp": "U+180E",
-      "name": "MONGOLIAN VOWEL SEPARATOR",
+      "name": "МОНГОЛЬСКИЙ РАЗДЕЛИТЕЛЬ ГЛАСНЫХ",
       "action": "delete"
     },
     {
       "cp": "U+061C",
-      "name": "ARABIC LETTER MARK",
+      "name": "АРАБСКАЯ МЕТКА БУКВЫ",
       "action": "delete"
     },
     {
       "cp": "U+200E",
-      "name": "LEFT-TO-RIGHT MARK",
+      "name": "МЕТКА СЛЕВА НАПРАВО",
       "action": "delete"
     },
     {
       "cp": "U+200F",
-      "name": "RIGHT-TO-LEFT MARK",
+      "name": "МЕТКА СПРАВА НАЛЕВО",
       "action": "delete"
     },
     {
       "cp": "U+E0000-U+E007F",
-      "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+      "name": "ТЕГ-СИМВОЛЫ (невидимый скрытый текст)",
       "action": "delete"
     },
     {
       "cp": "U+00A0",
-      "name": "NO-BREAK SPACE",
+      "name": "НЕРАЗРЫВНЫЙ ПРОБЕЛ",
       "action": "space"
     },
     {
       "cp": "U+202F",
-      "name": "NARROW NO-BREAK SPACE",
+      "name": "УЗКИЙ НЕРАЗРЫВНЫЙ ПРОБЕЛ",
       "action": "space"
     },
     {
       "cp": "U+2009",
-      "name": "THIN SPACE",
+      "name": "ТОНКИЙ ПРОБЕЛ",
       "action": "space"
     },
     {
       "cp": "U+2007",
-      "name": "FIGURE SPACE",
+      "name": "ЦИФРОВОЙ ПРОБЕЛ",
       "action": "space"
     },
     {
       "cp": "U+2003",
-      "name": "EM SPACE",
+      "name": "КРУГЛАЯ ШПАЦИЯ",
       "action": "space"
     },
     {
       "cp": "U+2002",
-      "name": "EN SPACE",
+      "name": "ПОЛУКРУГЛАЯ ШПАЦИЯ",
       "action": "space"
     },
     {
       "cp": "U+2063",
-      "name": "INVISIBLE SEPARATOR",
+      "name": "НЕВИДИМЫЙ РАЗДЕЛИТЕЛЬ",
       "action": "delete"
     }
   ],
   "typographic": [
     {
       "from": "—",
-      "name": "EM DASH",
-      "to": ", "
+      "name": "ДЛИННОЕ ТИРЕ",
+      "to": " - "
     },
     {
       "from": "–",
-      "name": "EN DASH",
+      "name": "СРЕДНЕЕ ТИРЕ",
       "to": "-"
     },
     {
       "from": "‘",
-      "name": "LEFT SINGLE QUOTE",
+      "name": "ЛЕВАЯ ОДИНАРНАЯ КАВЫЧКА",
       "to": "'"
     },
     {
       "from": "’",
-      "name": "RIGHT SINGLE QUOTE",
+      "name": "ПРАВАЯ ОДИНАРНАЯ КАВЫЧКА",
       "to": "'"
     },
     {
       "from": "“",
-      "name": "LEFT DOUBLE QUOTE",
+      "name": "ЛЕВАЯ ДВОЙНАЯ КАВЫЧКА (английская)",
       "to": "\""
     },
     {
       "from": "”",
-      "name": "RIGHT DOUBLE QUOTE",
+      "name": "ПРАВАЯ ДВОЙНАЯ КАВЫЧКА (английская)",
+      "to": "\""
+    },
+    {
+      "from": "„",
+      "name": "НИЖНЯЯ КАВЫЧКА-ЛАПКА",
       "to": "\""
     },
     {
       "from": "…",
-      "name": "HORIZONTAL ELLIPSIS",
+      "name": "МНОГОТОЧИЕ ОДНИМ ЗНАКОМ",
       "to": "..."
     },
     {
       "from": "′",
-      "name": "PRIME",
+      "name": "ШТРИХ",
       "to": "'"
     },
     {
       "from": "·",
-      "name": "MIDDLE DOT",
+      "name": "ТОЧКА ПОСЕРЕДИНЕ",
       "to": "-"
     },
     {
       "from": "•",
-      "name": "BULLET",
+      "name": "МАРКЕР СПИСКА",
       "to": "-"
     },
     {
       "from": "→",
-      "name": "RIGHTWARDS ARROW",
+      "name": "СТРЕЛКА ВПРАВО",
       "to": "->"
     }
   ],
   "words": [
     {
-      "find": "delve into",
-      "replace": "look at",
-      "family": "verbs"
+      "find": "погрузимся",
+      "replace": "разберём",
+      "family": "глаголы"
     },
     {
-      "find": "delve",
-      "replace": "look",
-      "family": "verbs"
+      "find": "погрузиться в",
+      "replace": "разобраться в",
+      "family": "глаголы"
     },
     {
-      "find": "dive deep into",
-      "replace": "get into",
-      "family": "verbs"
+      "find": "окунёмся в",
+      "replace": "разберём",
+      "family": "глаголы"
     },
     {
-      "find": "deep dive",
-      "replace": "breakdown",
-      "family": "nouns"
+      "find": "окунуться в",
+      "replace": "разобраться в",
+      "family": "глаголы"
     },
     {
-      "find": "leverage",
-      "replace": "use",
-      "family": "verbs"
+      "find": "осуществлять",
+      "replace": "делать",
+      "family": "глаголы"
     },
     {
-      "find": "leveraging",
-      "replace": "using",
-      "family": "verbs"
+      "find": "осуществить",
+      "replace": "сделать",
+      "family": "глаголы"
     },
     {
-      "find": "utilize",
-      "replace": "use",
-      "family": "verbs"
+      "find": "осуществляет",
+      "replace": "делает",
+      "family": "глаголы"
     },
     {
-      "find": "utilizing",
-      "replace": "using",
-      "family": "verbs"
+      "find": "осуществляют",
+      "replace": "делают",
+      "family": "глаголы"
     },
     {
-      "find": "harness",
-      "replace": "use",
-      "family": "verbs"
+      "find": "оптимизировать",
+      "replace": "улучшить",
+      "family": "глаголы"
     },
     {
-      "find": "embark on",
-      "replace": "start",
-      "family": "verbs"
+      "find": "прокачать",
+      "replace": "улучшить",
+      "family": "глаголы"
     },
     {
-      "find": "foster",
-      "replace": "build",
-      "family": "verbs"
+      "find": "прокачай",
+      "replace": "улучши",
+      "family": "глаголы"
     },
     {
-      "find": "facilitate",
-      "replace": "help",
-      "family": "verbs"
+      "find": "имплементировать",
+      "replace": "внедрить",
+      "family": "глаголы"
     },
     {
-      "find": "showcase",
-      "replace": "show",
-      "family": "verbs"
+      "find": "масштабировать",
+      "replace": "расширить",
+      "family": "глаголы"
     },
     {
-      "find": "unlock",
-      "replace": "get",
-      "family": "verbs"
+      "find": "трансформировать",
+      "replace": "изменить",
+      "family": "глаголы"
     },
     {
-      "find": "elevate",
-      "replace": "improve",
-      "family": "verbs"
+      "find": "является",
+      "replace": null,
+      "family": "глаголы"
     },
     {
-      "find": "streamline",
-      "replace": "simplify",
-      "family": "verbs"
+      "find": "являются",
+      "replace": null,
+      "family": "глаголы"
     },
     {
-      "find": "spearhead",
-      "replace": "lead",
-      "family": "verbs"
+      "find": "представляет собой",
+      "replace": null,
+      "family": "глаголы"
     },
     {
-      "find": "underscore",
-      "replace": "show",
-      "family": "verbs"
+      "find": "позволяет эффективно",
+      "replace": null,
+      "family": "глаголы"
     },
     {
-      "find": "underscores",
-      "replace": "shows",
-      "family": "verbs"
-    },
-    {
-      "find": "cultivate",
-      "replace": "build",
-      "family": "verbs"
-    },
-    {
-      "find": "amplify",
-      "replace": "boost",
-      "family": "verbs"
-    },
-    {
-      "find": "curate",
-      "replace": "pick",
-      "family": "verbs"
-    },
-    {
-      "find": "curated",
-      "replace": "picked",
-      "family": "verbs"
-    },
-    {
-      "find": "empower",
-      "replace": "let",
-      "family": "verbs"
-    },
-    {
-      "find": "revolutionize",
-      "replace": "change",
-      "family": "verbs"
-    },
-    {
-      "find": "transformative",
-      "replace": "big",
-      "family": "adjectives"
-    },
-    {
-      "find": "robust",
-      "replace": "solid",
-      "family": "adjectives"
-    },
-    {
-      "find": "seamless",
-      "replace": "clean",
-      "family": "adjectives"
-    },
-    {
-      "find": "seamlessly",
-      "replace": "cleanly",
-      "family": "adjectives"
-    },
-    {
-      "find": "pivotal",
-      "replace": "key",
-      "family": "adjectives"
-    },
-    {
-      "find": "crucial",
-      "replace": "important",
-      "family": "adjectives"
-    },
-    {
-      "find": "vital",
-      "replace": "important",
-      "family": "adjectives"
-    },
-    {
-      "find": "comprehensive",
-      "replace": "complete",
-      "family": "adjectives"
-    },
-    {
-      "find": "cutting-edge",
-      "replace": "new",
-      "family": "adjectives"
-    },
-    {
-      "find": "game-changing",
-      "replace": "big",
-      "family": "adjectives"
-    },
-    {
-      "find": "game-changer",
-      "replace": "big deal",
-      "family": "nouns"
-    },
-    {
-      "find": "groundbreaking",
-      "replace": "new",
-      "family": "adjectives"
-    },
-    {
-      "find": "unparalleled",
-      "replace": "unmatched",
-      "family": "adjectives"
-    },
-    {
-      "find": "invaluable",
-      "replace": "useful",
-      "family": "adjectives"
-    },
-    {
-      "find": "meticulous",
-      "replace": "careful",
-      "family": "adjectives"
-    },
-    {
-      "find": "meticulously",
-      "replace": "carefully",
-      "family": "adjectives"
-    },
-    {
-      "find": "myriad of",
-      "replace": "many",
-      "family": "adjectives"
-    },
-    {
-      "find": "myriad",
-      "replace": "many",
-      "family": "adjectives"
-    },
-    {
-      "find": "multifaceted",
-      "replace": "complicated",
-      "family": "adjectives"
-    },
-    {
-      "find": "holistic",
-      "replace": "whole",
-      "family": "adjectives"
-    },
-    {
-      "find": "bespoke",
-      "replace": "custom",
-      "family": "adjectives"
-    },
-    {
-      "find": "innovative",
-      "replace": "new",
-      "family": "adjectives"
-    },
-    {
-      "find": "profound",
-      "replace": "big",
-      "family": "adjectives"
-    },
-    {
-      "find": "remarkable",
-      "replace": "notable",
-      "family": "adjectives"
-    },
-    {
-      "find": "compelling",
-      "replace": "convincing",
-      "family": "adjectives"
-    },
-    {
-      "find": "tapestry",
-      "replace": "mix",
-      "family": "nouns"
-    },
-    {
-      "find": "realm",
-      "replace": "world",
-      "family": "nouns"
-    },
-    {
-      "find": "landscape",
-      "replace": "market",
-      "family": "nouns"
-    },
-    {
-      "find": "journey",
-      "replace": "process",
-      "family": "nouns"
-    },
-    {
-      "find": "testament to",
-      "replace": "proof of",
-      "family": "nouns"
-    },
-    {
-      "find": "cornerstone",
-      "replace": "base",
-      "family": "nouns"
-    },
-    {
-      "find": "beacon",
-      "replace": "signal",
-      "family": "nouns"
-    },
-    {
-      "find": "paradigm",
-      "replace": "model",
-      "family": "nouns"
-    },
-    {
-      "find": "synergy",
-      "replace": "overlap",
-      "family": "nouns"
-    },
-    {
-      "find": "ecosystem",
-      "replace": "system",
-      "family": "nouns"
-    },
-    {
-      "find": "treasure trove",
-      "replace": "pile",
-      "family": "nouns"
-    },
-    {
-      "find": "plethora of",
-      "replace": "lots of",
-      "family": "nouns"
-    },
-    {
-      "find": "plethora",
-      "replace": "lots",
-      "family": "nouns"
-    },
-    {
-      "find": "arsenal",
-      "replace": "set",
-      "family": "nouns"
-    },
-    {
-      "find": "north star",
-      "replace": "goal",
-      "family": "nouns"
-    },
-    {
-      "find": "moreover",
-      "replace": "also",
-      "family": "connectives"
-    },
-    {
-      "find": "furthermore",
-      "replace": "also",
-      "family": "connectives"
-    },
-    {
-      "find": "additionally",
-      "replace": "also",
-      "family": "connectives"
-    },
-    {
-      "find": "nevertheless",
-      "replace": "still",
-      "family": "connectives"
-    },
-    {
-      "find": "consequently",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "thus",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "hence",
-      "replace": "so",
-      "family": "connectives"
-    },
-    {
-      "find": "notably",
+      "find": "безусловно",
       "replace": "",
-      "family": "connectives"
+      "family": "связки"
     },
     {
-      "find": "importantly",
+      "find": "несомненно",
       "replace": "",
-      "family": "connectives"
+      "family": "связки"
     },
     {
-      "find": "ultimately",
-      "replace": "in the end",
-      "family": "connectives"
+      "find": "бесспорно",
+      "replace": "",
+      "family": "связки"
     },
     {
-      "find": "in essence",
-      "replace": "basically",
-      "family": "connectives"
+      "find": "непременно",
+      "replace": "",
+      "family": "связки"
     },
     {
-      "find": "in conclusion",
-      "replace": "so",
-      "family": "connectives"
+      "find": "кроме того,",
+      "replace": "ещё",
+      "family": "связки"
     },
     {
-      "find": "when it comes to",
-      "replace": "with",
-      "family": "connectives"
+      "find": "более того,",
+      "replace": "и ещё",
+      "family": "связки"
     },
     {
-      "find": "in order to",
-      "replace": "to",
-      "family": "connectives"
+      "find": "помимо этого,",
+      "replace": "ещё",
+      "family": "связки"
     },
     {
-      "find": "a wide range of",
-      "replace": "many",
-      "family": "connectives"
+      "find": "помимо прочего,",
+      "replace": "ещё",
+      "family": "связки"
     },
     {
-      "find": "it is worth noting that",
-      "replace": "note that",
-      "family": "connectives"
+      "find": "тем не менее",
+      "replace": "но",
+      "family": "связки"
     },
     {
-      "find": "supercharge",
-      "replace": "speed up",
-      "family": "verbs"
+      "find": "однако",
+      "replace": "но",
+      "family": "связки"
     },
     {
-      "find": "skyrocket",
-      "replace": "raise",
-      "family": "verbs"
+      "find": "в свою очередь",
+      "replace": "",
+      "family": "связки"
     },
     {
-      "find": "unleash",
-      "replace": "release",
-      "family": "verbs"
+      "find": "в целом,",
+      "replace": "",
+      "family": "связки"
     },
     {
-      "find": "effortlessly",
-      "replace": "easily",
-      "family": "adjectives"
+      "find": "таким образом,",
+      "replace": "",
+      "family": "связки"
     },
     {
-      "find": "captivating",
-      "replace": "interesting",
-      "family": "adjectives"
+      "find": "следовательно,",
+      "replace": "значит,",
+      "family": "связки"
     },
     {
-      "find": "stunning",
-      "replace": "good",
-      "family": "adjectives"
+      "find": "соответственно,",
+      "replace": "",
+      "family": "связки"
     },
     {
-      "find": "breathtaking",
-      "replace": "striking",
-      "family": "adjectives"
+      "find": "в первую очередь",
+      "replace": "сначала",
+      "family": "связки"
     },
     {
-      "find": "iconic",
-      "replace": "known",
-      "family": "adjectives"
+      "find": "на сегодняшний день",
+      "replace": "сейчас",
+      "family": "связки"
     },
     {
-      "find": "must-have",
-      "replace": "worth having",
-      "family": "adjectives"
+      "find": "в настоящее время",
+      "replace": "сейчас",
+      "family": "связки"
     },
     {
-      "find": "no-brainer",
-      "replace": "obvious",
-      "family": "nouns"
+      "find": "в рамках",
+      "replace": "в",
+      "family": "связки"
     },
     {
-      "find": "hidden gem",
-      "replace": "good one",
-      "family": "nouns"
+      "find": "с целью",
+      "replace": "чтобы",
+      "family": "связки"
     },
     {
-      "find": "secret sauce",
-      "replace": "the actual method",
-      "family": "nouns"
+      "find": "в случае если",
+      "replace": "если",
+      "family": "связки"
     },
     {
-      "find": "ultimate guide",
-      "replace": "guide",
-      "family": "nouns"
+      "find": "данный",
+      "replace": "этот",
+      "family": "канцелярит"
     },
     {
-      "find": "level up",
-      "replace": "improve",
-      "family": "verbs"
+      "find": "данная",
+      "replace": "эта",
+      "family": "канцелярит"
     },
     {
-      "find": "hack",
-      "replace": "trick",
-      "family": "nouns"
+      "find": "данное",
+      "replace": "это",
+      "family": "канцелярит"
+    },
+    {
+      "find": "данного",
+      "replace": "этого",
+      "family": "канцелярит"
+    },
+    {
+      "find": "данной",
+      "replace": "этой",
+      "family": "канцелярит"
+    },
+    {
+      "find": "данному",
+      "replace": "этому",
+      "family": "канцелярит"
+    },
+    {
+      "find": "уникальный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "уникальная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "уникальное",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "уникальные",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "инновационный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "инновационные",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "революционный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "революционная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "ключевой",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "ключевая",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "ключевые",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "важнейший",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "важнейшая",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "комплексный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "комплексная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "эффективный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "эффективная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "эффективные",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "мощный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "мощная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "мощные",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "бесшовный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "бесшовная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "незаменимый",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "незаменимая",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "идеальный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "идеальная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "потрясающий",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "потрясающая",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "невероятный",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "невероятная",
+      "replace": null,
+      "family": "прилагательные"
+    },
+    {
+      "find": "невероятно",
+      "replace": "очень",
+      "family": "прилагательные"
+    },
+    {
+      "find": "синергия",
+      "replace": null,
+      "family": "существительные"
+    },
+    {
+      "find": "экосистема",
+      "replace": null,
+      "family": "существительные"
+    },
+    {
+      "find": "трансформация",
+      "replace": null,
+      "family": "существительные"
+    },
+    {
+      "find": "парадигма",
+      "replace": null,
+      "family": "существительные"
+    },
+    {
+      "find": "лайфхак",
+      "replace": "приём",
+      "family": "существительные"
+    },
+    {
+      "find": "лайфхаки",
+      "replace": "приёмы",
+      "family": "существительные"
+    },
+    {
+      "find": "инсайт",
+      "replace": "вывод",
+      "family": "существительные"
+    },
+    {
+      "find": "инсайты",
+      "replace": "выводы",
+      "family": "существительные"
+    },
+    {
+      "find": "мастхэв",
+      "replace": null,
+      "family": "существительные"
+    },
+    {
+      "find": "must have",
+      "replace": null,
+      "family": "существительные"
+    },
+    {
+      "find": "кейс-стади",
+      "replace": "пример",
+      "family": "существительные"
+    },
+    {
+      "find": "топовый",
+      "replace": null,
+      "family": "instagram"
+    },
+    {
+      "find": "топовые",
+      "replace": null,
+      "family": "instagram"
+    },
+    {
+      "find": "имба",
+      "replace": null,
+      "family": "instagram"
+    },
+    {
+      "find": "бомбический",
+      "replace": null,
+      "family": "instagram"
+    },
+    {
+      "find": "бомбическая",
+      "replace": null,
+      "family": "instagram"
+    },
+    {
+      "find": "залетел",
+      "replace": "набрал охват",
+      "family": "instagram"
+    },
+    {
+      "find": "залетело",
+      "replace": "набрало охват",
+      "family": "instagram"
     }
   ],
   "phrases": [
     {
-      "find": "in today's fast-paced world",
-      "replace": "right now",
-      "family": "openers"
+      "find": "в современном быстро меняющемся мире",
+      "replace": "сейчас",
+      "family": "начала"
     },
     {
-      "find": "in today's digital age",
-      "replace": "right now",
-      "family": "openers"
+      "find": "в современном мире",
+      "replace": "сейчас",
+      "family": "начала"
     },
     {
-      "find": "in the ever-evolving landscape of",
-      "replace": "in",
-      "family": "openers"
+      "find": "в эпоху цифровых технологий",
+      "replace": "сейчас",
+      "family": "начала"
     },
     {
-      "find": "in the ever-changing world of",
-      "replace": "in",
-      "family": "openers"
+      "find": "в эпоху искусственного интеллекта",
+      "replace": "сейчас",
+      "family": "начала"
     },
     {
-      "find": "let's face it",
+      "find": "в наше время",
+      "replace": "сейчас",
+      "family": "начала"
+    },
+    {
+      "find": "в мире, где",
+      "replace": "когда",
+      "family": "начала"
+    },
+    {
+      "find": "ни для кого не секрет, что",
       "replace": "",
-      "family": "openers"
+      "family": "начала"
     },
     {
-      "find": "here's the thing",
+      "find": "не секрет, что",
       "replace": "",
-      "family": "openers"
+      "family": "начала"
     },
     {
-      "find": "picture this",
+      "find": "как известно,",
       "replace": "",
-      "family": "openers"
+      "family": "начала"
     },
     {
-      "find": "imagine a world where",
-      "replace": "imagine if",
-      "family": "openers"
+      "find": "давайте погрузимся в",
+      "replace": "разберём",
+      "family": "начала"
     },
     {
-      "find": "it's no secret that",
+      "find": "давайте разберёмся",
+      "replace": "разберём",
+      "family": "начала"
+    },
+    {
+      "find": "давайте рассмотрим",
+      "replace": "смотрим",
+      "family": "начала"
+    },
+    {
+      "find": "давай разберёмся",
+      "replace": "разберём",
+      "family": "начала"
+    },
+    {
+      "find": "стоит отметить, что",
       "replace": "",
-      "family": "openers"
+      "family": "вставки"
     },
     {
-      "find": "we've all been there",
+      "find": "важно отметить, что",
       "replace": "",
-      "family": "openers"
+      "family": "вставки"
     },
     {
-      "find": "let that sink in",
+      "find": "следует отметить, что",
       "replace": "",
-      "family": "closers"
+      "family": "вставки"
     },
     {
-      "find": "the choice is yours",
+      "find": "необходимо подчеркнуть, что",
       "replace": "",
-      "family": "closers"
+      "family": "вставки"
     },
     {
-      "find": "food for thought",
+      "find": "важно понимать, что",
       "replace": "",
-      "family": "closers"
+      "family": "вставки"
     },
     {
-      "find": "the future is here",
+      "find": "стоит понимать, что",
       "replace": "",
-      "family": "closers"
+      "family": "вставки"
     },
     {
-      "find": "what are your thoughts?",
+      "find": "нельзя не отметить, что",
       "replace": "",
-      "family": "closers"
+      "family": "вставки"
     },
     {
-      "find": "drop a comment below",
+      "find": "хочется отметить, что",
       "replace": "",
-      "family": "closers"
+      "family": "вставки"
     },
     {
-      "find": "at the end of the day",
+      "find": "в заключение,",
       "replace": "",
-      "family": "closers"
+      "family": "концовки"
     },
     {
-      "find": "needle-moving",
-      "replace": "useful",
-      "family": "closers"
-    },
-    {
-      "find": "move the needle",
-      "replace": "make a difference",
-      "family": "closers"
-    },
-    {
-      "find": "a testament to",
-      "replace": "proof of",
-      "family": "nouns"
-    },
-    {
-      "find": "had the opportunity to",
-      "replace": "got to",
-      "family": "connectives"
-    },
-    {
-      "find": "i am excited to announce",
+      "find": "подводя итог,",
       "replace": "",
-      "family": "openers"
+      "family": "концовки"
     },
     {
-      "find": "i'm thrilled to share",
+      "find": "резюмируя,",
       "replace": "",
-      "family": "openers"
+      "family": "концовки"
     },
     {
-      "find": "i am humbled to",
+      "find": "в конечном итоге",
+      "replace": "в итоге",
+      "family": "концовки"
+    },
+    {
+      "find": "играет ключевую роль",
+      "replace": "решает многое",
+      "family": "штампы"
+    },
+    {
+      "find": "играет важную роль",
+      "replace": "много значит",
+      "family": "штампы"
+    },
+    {
+      "find": "играет решающую роль",
+      "replace": "решает многое",
+      "family": "штампы"
+    },
+    {
+      "find": "открывает новые возможности",
+      "replace": "даёт новое",
+      "family": "штампы"
+    },
+    {
+      "find": "открывает новые горизонты",
+      "replace": "даёт новое",
+      "family": "штампы"
+    },
+    {
+      "find": "раскрыть свой потенциал",
+      "replace": "вырасти",
+      "family": "штампы"
+    },
+    {
+      "find": "раскрыть потенциал",
+      "replace": "использовать по полной",
+      "family": "штампы"
+    },
+    {
+      "find": "выйти на новый уровень",
+      "replace": "вырасти",
+      "family": "штампы"
+    },
+    {
+      "find": "вывести на новый уровень",
+      "replace": "улучшить",
+      "family": "штампы"
+    },
+    {
+      "find": "изменит правила игры",
+      "replace": null,
+      "family": "штампы"
+    },
+    {
+      "find": "меняет правила игры",
+      "replace": null,
+      "family": "штампы"
+    },
+    {
+      "find": "гейм-чейнджер",
+      "replace": null,
+      "family": "штампы"
+    },
+    {
+      "find": "в мгновение ока",
+      "replace": "быстро",
+      "family": "штампы"
+    },
+    {
+      "find": "не что иное, как",
       "replace": "",
-      "family": "openers"
+      "family": "штампы"
     },
     {
-      "find": "without further ado",
+      "find": "с каждым днём всё больше",
+      "replace": "всё больше",
+      "family": "штампы"
+    },
+    {
+      "find": "широкий спектр",
+      "replace": "много",
+      "family": "штампы"
+    },
+    {
+      "find": "целый ряд",
+      "replace": "несколько",
+      "family": "штампы"
+    },
+    {
+      "find": "на новый уровень",
+      "replace": null,
+      "family": "штампы"
+    },
+    {
+      "find": "в той или иной степени",
       "replace": "",
-      "family": "openers"
+      "family": "штампы"
     },
     {
-      "find": "buckle up",
+      "find": "неотъемлемая часть",
+      "replace": "часть",
+      "family": "штампы"
+    },
+    {
+      "find": "неотъемлемой частью",
+      "replace": "частью",
+      "family": "штампы"
+    },
+    {
+      "find": "шаг за шагом",
+      "replace": "по шагам",
+      "family": "штампы"
+    },
+    {
+      "find": "пошаговое руководство",
+      "replace": "пошаговый разбор",
+      "family": "штампы"
+    },
+    {
+      "find": "полное руководство",
+      "replace": "разбор",
+      "family": "штампы"
+    },
+    {
+      "find": "исчерпывающее руководство",
+      "replace": "разбор",
+      "family": "штампы"
+    },
+    {
+      "find": "стоп, не листай",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "the harsh truth is",
+      "find": "не листай",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "spoiler alert",
+      "find": "не пролистывай",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "read that again",
+      "find": "в сегодняшнем видео",
       "replace": "",
-      "family": "closers"
+      "family": "instagram"
     },
     {
-      "find": "you're welcome",
+      "find": "в этом видео",
       "replace": "",
-      "family": "closers"
+      "family": "instagram"
     },
     {
-      "find": "save this for later",
+      "find": "в этом ролике",
       "replace": "",
-      "family": "closers"
+      "family": "instagram"
     },
     {
-      "find": "who's with me",
+      "find": "в этом рилсе",
       "replace": "",
-      "family": "closers"
+      "family": "instagram"
     },
     {
-      "find": "stop scrolling",
+      "find": "подписывайся, чтобы не пропустить",
+      "replace": "подписывайся",
+      "family": "instagram"
+    },
+    {
+      "find": "подпишись, чтобы не пропустить",
+      "replace": "подпишись",
+      "family": "instagram"
+    },
+    {
+      "find": "сохраняй, чтобы не потерять",
+      "replace": "сохрани",
+      "family": "instagram"
+    },
+    {
+      "find": "сохрани, чтобы не потерять",
+      "replace": "сохрани",
+      "family": "instagram"
+    },
+    {
+      "find": "бегом сохранять",
+      "replace": "сохрани",
+      "family": "instagram"
+    },
+    {
+      "find": "отметь друга, которому это нужно",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "don't scroll past this",
+      "find": "отметь того, кому это нужно",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "in this video i'm going to show you",
+      "find": "перешли тому, кому это нужно",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "in today's video",
+      "find": "ставь лайк, если",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "watch till the end",
+      "find": "жми лайк",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "you won't believe",
+      "find": "алгоритм любит",
+      "replace": "Instagram продвигает",
+      "family": "instagram"
+    },
+    {
+      "find": "алгоритмы любят",
+      "replace": "Instagram продвигает",
+      "family": "instagram"
+    },
+    {
+      "find": "обмануть алгоритм",
+      "replace": "набрать охват",
+      "family": "instagram"
+    },
+    {
+      "find": "залететь в рекомендации",
+      "replace": "набрать охват",
+      "family": "instagram"
+    },
+    {
+      "find": "залететь в реки",
+      "replace": "набрать охват",
+      "family": "instagram"
+    },
+    {
+      "find": "взорвать охваты",
+      "replace": "поднять охваты",
+      "family": "instagram"
+    },
+    {
+      "find": "100% рабочий",
+      "replace": "рабочий",
+      "family": "instagram"
+    },
+    {
+      "find": "это изменит твою жизнь",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "nobody is talking about this",
-      "replace": "few people do this",
-      "family": "openers"
-    },
-    {
-      "find": "no one is talking about this",
-      "replace": "few people do this",
-      "family": "openers"
-    },
-    {
-      "find": "this changed everything",
-      "replace": "this worked",
-      "family": "openers"
-    },
-    {
-      "find": "this is your sign to",
+      "find": "это изменит всё",
       "replace": "",
-      "family": "openers"
+      "family": "instagram"
     },
     {
-      "find": "little did i know",
-      "replace": "",
-      "family": "connectives"
+      "find": "секретная техника",
+      "replace": "приём",
+      "family": "instagram"
     },
     {
-      "find": "fast forward to today",
-      "replace": "now",
-      "family": "connectives"
+      "find": "секретная фишка",
+      "replace": "приём",
+      "family": "instagram"
     },
     {
-      "find": "and just like that",
-      "replace": "",
-      "family": "connectives"
-    },
-    {
-      "find": "the rest is history",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "run don't walk",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "trust me on this one",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "don't sleep on this",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "follow for more",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "hit follow for more",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "double tap if",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "tag someone who needs this",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "let me know in the comments",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "share this with someone who needs it",
-      "replace": "",
-      "family": "closers"
-    },
-    {
-      "find": "the algorithm loves",
-      "replace": "Instagram pushes",
-      "family": "nouns"
-    },
-    {
-      "find": "beat the algorithm",
-      "replace": "get reach",
-      "family": "nouns"
-    },
-    {
-      "find": "go viral overnight",
-      "replace": "get reach",
-      "family": "nouns"
+      "find": "это просто бомба",
+      "replace": null,
+      "family": "instagram"
     }
   ],
   "structures": [
     {
       "id": "not-just",
-      "regex": "(?i)\\bit'?s not (?:just|only) [^.!?\\n]{2,60}[,.] it'?s\\b",
-      "name": "\"It's not just X, it's Y\"",
-      "fix": "Say the one thing you actually mean. Delete the setup half."
+      "regex": "(?i)\\bэто не (?:просто|только)\\b[^.!?\\n]{2,60}[,.—-]\\s*(?:а|это)\\b",
+      "name": "«Это не просто X, а Y»",
+      "fix": "Скажи одну вещь, которую имеешь в виду. Удали половину-подводку."
     },
     {
       "id": "not-only",
-      "regex": "(?i)\\bnot only\\b[^.!?\\n]{2,80}\\bbut also\\b",
-      "name": "\"Not only X but also Y\"",
-      "fix": "Split into two sentences, or drop the weaker half."
+      "regex": "(?i)\\bне только\\b[^.!?\\n]{2,80}\\bно и\\b",
+      "name": "«Не только X, но и Y»",
+      "fix": "Раздели на два предложения или выкинь слабую половину."
     },
     {
       "id": "isnt-about",
-      "regex": "(?i)\\b(?:this|it) is(?:n'?t| not) about [^.!?\\n]{2,60}[.!] it'?s about\\b",
-      "name": "\"It isn't about X. It's about Y.\"",
-      "fix": "Lead with Y. The reversal is the tell."
+      "regex": "(?i)\\bдело не в\\b[^.!?\\n]{2,60}[,.—-]\\s*(?:а в|дело в)\\b",
+      "name": "«Дело не в X. Дело в Y»",
+      "fix": "Начни сразу с Y. Разворот и есть признак."
     },
     {
       "id": "the-result",
-      "regex": "(?i)^\\s*(?:the result|the best part|the kicker|the catch)\\?\\s*$",
-      "name": "One-word rhetorical question line",
-      "fix": "Answer it inline instead of staging a reveal."
+      "regex": "(?im)^\\s*(?:результат|итог|подвох|секрет|главное|самое интересное|самое главное|фишка|в чём соль)\\?\\s*$",
+      "name": "Строка из одного риторического вопроса («Результат?»)",
+      "fix": "Ответь в той же строке, без постановки разоблачения."
     },
     {
       "id": "heres-what",
-      "regex": "(?i)\\bhere'?s what (?:i|we) learned\\b",
-      "name": "\"Here's what I learned\"",
-      "fix": "State the lesson. Skip the announcement."
+      "regex": "(?i)\\bвот что (?:я|мы) (?:понял|поняла|поняли|узнал|узнала|узнали|вынес|вынесла|вынесли)\\b",
+      "name": "«Вот что я понял»",
+      "fix": "Скажи сам вывод. Анонс не нужен."
     },
     {
       "id": "triad",
-      "regex": "(?i)\\b\\w+, \\w+, and \\w+\\.",
-      "name": "Rule-of-three triad",
-      "fix": "Two items or four. Three is the model's default rhythm."
+      "regex": "\\b\\w+, \\w+ и \\w+\\.",
+      "name": "Тройка «X, Y и Z.»",
+      "fix": "Два пункта или четыре. Три — привычный ритм модели."
     },
     {
       "id": "rocket",
       "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
-      "name": "Rocket / fire / bulb / sparkle / dart emoji",
-      "fix": "One emoji max, and not one of these five."
+      "name": "Эмодзи ракета, огонь, лампочка, искры, мишень",
+      "fix": "Не больше одного эмодзи, и не из этих пяти."
     },
     {
       "id": "hashtag-wall",
-      "regex": "(?:#\\w+[ \\t]*){5,}",
-      "name": "Hashtag wall (5+)",
-      "fix": "Three hashtags. LinkedIn stopped rewarding the wall."
+      "regex": "(?:#\\w+[ \\t]*){6,}",
+      "name": "Стена хэштегов (6+)",
+      "fix": "До пяти хэштегов: с 18.12.2025 больше Instagram не учитывает."
     },
     {
       "id": "as-an-ai",
-      "regex": "(?i)\\bas an ai\\b|\\bas a language model\\b",
-      "name": "Model self-reference",
-      "fix": "Delete the sentence."
+      "regex": "(?i)\\bкак (?:ии|ai|языковая модель|искусственный интеллект|нейросеть)\\b,",
+      "name": "Модель говорит о себе",
+      "fix": "Удали предложение."
     },
     {
       "id": "in-summary",
-      "regex": "(?i)^\\s*(?:in summary|to summarize|in conclusion)\\b",
-      "name": "Essay-closer opener",
-      "fix": "A post does not need a conclusion paragraph."
+      "regex": "(?im)^\\s*(?:в заключение|подводя итог|резюмируя|итак, подведём итог|итого)\\b",
+      "name": "Начало как у школьного сочинения",
+      "fix": "Посту не нужен абзац с выводами."
     },
     {
       "id": "engagement-bait",
-      "regex": "(?i)\\b(?:agree\\?|thoughts\\?|who else\\b|am i wrong\\?)\\s*$",
-      "name": "Reflex engagement bait",
-      "fix": "Ask a question only you could ask, about the specific thing above it."
+      "regex": "(?im)(?:согласны\\?|согласен\\?|а вы как думаете\\?|а ты как думаешь\\?|кто со мной\\?|я не прав\\?|кто узнал себя\\?)\\s*$",
+      "name": "Вопрос ради вовлечения на автомате",
+      "fix": "Спроси то, что можешь спросить только ты, и про конкретную вещь выше."
     },
     {
       "id": "stop-scroll",
-      "regex": "(?im)^\\s*(?:stop scrolling|don'?t scroll|wait[,.]? don'?t scroll)\\b",
-      "name": "\"Stop scrolling\" opener",
-      "fix": "The scroll-stop has to be the claim itself. Asking for attention is the tell that you have not earned it."
+      "regex": "(?im)^\\s*(?:стоп,? не листай|не листай|не пролистывай|подожди,? не листай)\\b",
+      "name": "Начало «не листай»",
+      "fix": "Остановить палец должно само утверждение. Просьба о внимании выдаёт, что ты его не заработал."
     },
     {
       "id": "in-this-video",
-      "regex": "(?i)\\b(?:in (?:this|today'?s) (?:video|reel|post)|today i'?m going to show you|i'?m going to (?:show|teach) you how)\\b",
-      "name": "Video preamble (\"in this video I'm going to show you\")",
-      "fix": "Delete it and start at the payoff. The first two seconds decide the whole reel."
+      "regex": "(?i)\\b(?:в (?:этом|сегодняшнем) (?:видео|ролике|рилсе|посте)|сегодня я (?:расскажу|покажу)|сейчас я (?:расскажу|покажу)|я (?:вам |тебе )?(?:расскажу|покажу),? как)\\b",
+      "name": "Разгон («в этом видео я покажу»)",
+      "fix": "Удали и начни с результата. Первые две секунды решают весь ролик."
     },
     {
       "id": "emoji-bullets",
       "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF✅➡⬅✔✨]\\s*\\S",
-      "name": "Emoji bullet list",
-      "fix": "Use a hyphen or a line break. Emoji bullets are the single most template-looking thing in a caption."
+      "name": "Список на эмодзи",
+      "fix": "Дефис или перенос строки. Эмодзи-маркеры — самое шаблонное, что бывает в подписи."
     },
     {
       "id": "caps-shout",
-      "regex": "\\b[A-Z]{3,}\\b(?:\\s+\\b[A-Z]{3,}\\b){2,}",
-      "name": "Three or more shouted words in a row",
-      "fix": "Caps are a volume knob, not a highlighter. One word, at most."
+      "regex": "\\b[A-ZА-ЯЁ]{3,}\\b(?:\\s+\\b[A-ZА-ЯЁ]{3,}\\b){2,}",
+      "name": "Три и больше слов подряд капсом",
+      "fix": "Капс — громкость, а не маркер. Максимум одно слово."
     },
     {
       "id": "follow-bait",
-      "regex": "(?i)\\b(?:follow for more|tag someone who|double tap if|share this if|comment below if)\\b",
-      "name": "Reflex follow or tag bait",
-      "fix": "Ask for the one action this post actually earns. The generic ask trains the audience to ignore every ask."
+      "regex": "(?i)\\b(?:подписывайся,? чтобы не пропустить|отметь (?:друга|подругу|того|ту),? (?:кому|кто|которому)|ставь лайк,? если|поделись,? если|пиши в комментариях,? если|жми лайк)\\b",
+      "name": "Просьба подписаться или отметить на автомате",
+      "fix": "Попроси одно действие, которое этот пост правда заслужил. Общая просьба приучает игнорировать любые просьбы."
     }
   ]
 }

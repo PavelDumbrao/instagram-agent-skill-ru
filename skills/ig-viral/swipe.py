@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
 """
-swipe.py - rank reels you collected by how far they beat their own account,
-name the hook formula each one used, and write the swipe file.
+swipe.py - ранжирует собранные рилсы по тому, во сколько раз они обогнали
+свой же аккаунт, называет формулу крючка и пишет файл находок (swipe-файл).
+Русская версия.
 
-The point of this script is one correction: raw views are not evidence. A
-2,000,000-follower account doing 400,000 views had a quiet day. A 4,000-
-follower account doing 400,000 views found something. This ranks on the
-multiple over the account's own baseline, which is the only version of
-"went viral" that tells you anything you can copy.
+Смысл скрипта в одной поправке: голые просмотры ничего не доказывают.
+Аккаунт на 2 000 000 подписчиков с роликом на 400 000 просмотров — тихий
+день. Аккаунт на 4 000 подписчиков с роликом на 400 000 что-то нашёл.
+Скрипт считает кратность к обычным просмотрам самого аккаунта: только такое
+«залетело» говорит о том, что можно повторить.
 
-Input is a tab-separated file you fill in while you browse, one reel per row,
-with a header line naming the columns:
+На вход — файл с табуляцией, который ты заполняешь, пока смотришь ролики,
+по рилсу в строке, первая строка — названия колонок (английские или русские):
 
     account   followers   median   views    hook
-    @someone  48000       11000    412000   nobody tells you your first 30 flop
+    @someone  48000       11000    412000   никто не говорит, что первые 30 провалятся
 
-`median` is that account's typical recent views and is the better baseline.
-If you only have `followers`, leave median out and the script says so.
-`hook` is the first line of the reel, spoken or on screen, in their words.
+    аккаунт   подписчики  медиана  просмотры  крючок
 
-Usage
+`median` — обычные просмотры аккаунта за последнее время, это лучшая база.
+Если есть только `followers`, оставь median пустым, скрипт об этом скажет.
+`hook` — первая фраза ролика, сказанная или на экране, их словами.
+
+Запуск
   python3 swipe.py captured.tsv
   python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
   python3 swipe.py captured.tsv --json
@@ -34,12 +37,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOKS = os.path.join(HERE, "..", "ig-reel", "hooks.json")
-WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё0-9$₽%'’-]+")
+COLS = {"аккаунт": "account", "автор": "account", "подписчики": "followers",
+        "медиана": "median", "просмотры": "views", "крючок": "hook", "хук": "hook"}
 
-try:                                              # optional: score the hooks too
+try:                                              # по желанию: заодно оценить крючки
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
     from hookscore import run as score_hook       # noqa: E402
-except Exception:                                 # ig-viral copied on its own
+except Exception:                                 # ig-viral скопирован без ig-reel
     score_hook = None
 
 
@@ -56,11 +61,11 @@ def load_formulas(path):
 
 def classify(hook, formulas):
     if not formulas:
-        return None, "unclassified"
+        return None, "без формулы"
     for fid, name, pattern in formulas:
         if pattern.search(hook):
             return fid, name
-    return None, "unclassified"
+    return None, "без формулы"
 
 
 def read_rows(path):
@@ -68,7 +73,7 @@ def read_rows(path):
     lines = [l for l in raw.splitlines() if l.strip() and not l.lstrip().startswith("#")]
     if not lines:
         return []
-    head = [c.strip().lower() for c in lines[0].split("\t")]
+    head = [COLS.get(c.strip().lower(), c.strip().lower()) for c in lines[0].split("\t")]
     if "views" in head and "hook" in head:
         cols, body = head, lines[1:]
     else:
@@ -116,7 +121,7 @@ def analyse(rows, formulas):
     for r in top:
         counts[r["formula"]] = counts.get(r["formula"], 0) + 1
     return {
-        "baseline": "account median" if used_median else "follower count",
+        "baseline": "медиана аккаунта" if used_median else "число подписчиков",
         "n": len(ranked),
         "accounts": len({r.get("account", "") for r in ranked}),
         "reels": ranked,
@@ -125,71 +130,71 @@ def analyse(rows, formulas):
         "bottom_hook_score": med(bottom, "hook_score"),
         "top_words": med(top, "words"),
         "bottom_words": med(bottom, "words"),
-        "unclassified": sum(1 for r in ranked if r["formula"] == "unclassified"),
+        "unclassified": sum(1 for r in ranked if r["formula"] == "без формулы"),
     }
 
 
 def render(a, out=sys.stdout):
-    head = (f"SWIPE FILE  ·  {a['n']} reels  ·  {a['accounts']} accounts  ·  "
-            f"baseline: {a['baseline']}")
+    head = (f"НАХОДКИ  ·  рилсов {a['n']}  ·  аккаунтов {a['accounts']}  ·  "
+            f"база: {a['baseline']}")
     print("\n" + head, file=out)
     print("=" * max(len(head), 78), file=out)
     for r in a["reels"]:
         mult = f"{r['outlier']:.1f}x" if r["outlier"] else "   ?"
         score = f"{r['hook_score']:.0f}" if r["hook_score"] is not None else " -"
         fid = f"#{r['formula_id']:<2}" if r["formula_id"] else "-  "
-        print(f"  {mult:>7}  hook {score:>3}  {fid} {r['formula'][:22]:<22} "
-              f"{r.get('account', '')[:16]:<16} {r['views']:>9,}", file=out)
+        print(f"  {mult:>7}  крючок {score:>3}  {fid} {r['formula'][:22]:<22} "
+              f"{r.get('account', '')[:16]:<16} {r['views']:>9,}".replace(",", " "), file=out)
         print(f"           \"{r['hook'][:96]}\"", file=out)
     print("-" * max(len(head), 78), file=out)
-    print("WHAT IS WORKING IN THIS BATCH", file=out)
+    print("ЧТО РАБОТАЕТ В ЭТОЙ ПОДБОРКЕ", file=out)
     if a["top_formulas"]:
-        print("  top third by outlier:  "
+        print("  верхняя треть по кратности:  "
               + ", ".join(f"{n} x{c}" for n, c in a["top_formulas"][:4]), file=out)
     if a["top_hook_score"] is not None:
-        print(f"  median hook score:     top {a['top_hook_score']:.0f}  "
-              f"vs bottom {a['bottom_hook_score']:.0f}", file=out)
-    print(f"  median hook length:    top {a['top_words']} words  "
-          f"vs bottom {a['bottom_words']} words", file=out)
-    print(f"  unclassified:          {a['unclassified']} of {a['n']}. Read those by hand, "
-          "they are where a formula you do not have yet is hiding.", file=out)
-    print("\n  A hand-collected batch is evidence, not proof. Twelve reels shows you "
-          "nothing;\n  forty across six accounts shows you something. Collect more before "
-          "you believe it.\n", file=out)
+        print(f"  медианная оценка крючка:     верх {a['top_hook_score']:.0f}  "
+              f"против низа {a['bottom_hook_score']:.0f}", file=out)
+    print(f"  медианная длина крючка:      верх {a['top_words']} слов  "
+          f"против низа {a['bottom_words']} слов", file=out)
+    print(f"  без формулы:                 {a['unclassified']} из {a['n']}. Прочитай их руками: "
+          "там прячется формула, которой у тебя ещё нет.", file=out)
+    print("\n  Подборка руками — улика, а не доказательство. Двенадцать рилсов не показывают "
+          "ничего;\n  сорок с шести аккаунтов что-то показывают. Собери больше, прежде чем "
+          "верить.\n", file=out)
 
 
 def to_markdown(a):
-    lines = ["# Swipe file", "",
-             f"{a['n']} reels across {a['accounts']} accounts. "
-             f"Ranked by multiple over {a['baseline']}.", ""]
+    lines = ["# Находки (swipe-файл)", "",
+             f"Рилсов: {a['n']}, аккаунтов: {a['accounts']}. "
+             f"Порядок по кратности к базе: {a['baseline']}.", ""]
     for r in a["reels"]:
         mult = f"{r['outlier']:.1f}x" if r["outlier"] else "?"
         lines += [f"## {mult}  {r['formula']}  ({r.get('account', '')})",
-                  f"- views: {r['views']:,}  baseline: {r['baseline']:,}",
-                  f"- hook score: {r['hook_score']}  words: {r['words']}",
-                  f"- hook: \"{r['hook']}\"", ""]
+                  f"- просмотры: {r['views']:,}  база: {r['baseline']:,}".replace(",", " "),
+                  f"- оценка крючка: {r['hook_score']}  слов: {r['words']}",
+                  f"- крючок: «{r['hook']}»", ""]
     return "\n".join(lines) + "\n"
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Rank collected reels by outlier multiple.")
-    ap.add_argument("input", nargs="?", default="-", help="TSV file, or - for stdin")
-    ap.add_argument("--hooks", default=HOOKS, help="path to ig-reel/hooks.json")
-    ap.add_argument("--out", help="also write the swipe file as markdown here")
+    ap = argparse.ArgumentParser(description="Рейтинг собранных рилсов по кратности к своему аккаунту.")
+    ap.add_argument("input", nargs="?", default="-", help="файл TSV или - для stdin")
+    ap.add_argument("--hooks", default=HOOKS, help="путь к ig-reel/hooks.json")
+    ap.add_argument("--out", help="ещё записать находки в markdown сюда")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     rows = read_rows(args.input)
     if not rows:
-        print("no usable rows. Need a tab-separated file with at least views and hook.",
+        print("нет пригодных строк. Нужен файл с табуляцией, как минимум просмотры и крючок.",
               file=sys.stderr)
         sys.exit(2)
     formulas = load_formulas(args.hooks)
     a = analyse(rows, formulas)
     if not formulas:
-        print("note: hooks.json not found, formulas not named. Pass --hooks.", file=sys.stderr)
+        print("заметка: hooks.json не найден, формулы не названы. Укажи --hooks.", file=sys.stderr)
     if score_hook is None:
-        print("note: hookscore.py not importable, hook scores skipped.", file=sys.stderr)
+        print("заметка: hookscore.py не импортируется, оценки крючков пропущены.", file=sys.stderr)
 
     if args.json:
         print(json.dumps(a, indent=2, ensure_ascii=False))
@@ -199,7 +204,7 @@ def main():
         path = os.path.expanduser(args.out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(to_markdown(a))
-        print(f"wrote {path}", file=sys.stderr)
+        print(f"записано в {path}", file=sys.stderr)
 
 
 if __name__ == "__main__":

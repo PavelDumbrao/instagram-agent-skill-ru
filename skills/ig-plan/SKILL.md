@@ -1,100 +1,105 @@
 ---
 name: ig-plan
 description: >-
-  Build the week on Instagram - what to post, which format, when, and who to
-  engage with. Use when the user says "plan my week", "what should I post",
-  "content calendar", "I have nothing to post about", or wants a posting
-  schedule and an engagement list.
+  Планирует неделю в Instagram: что выкладывать, в каком формате, когда и с
+  кем взаимодействовать. Use when пользователь говорит «распиши неделю», «что
+  мне постить», «контент-план», «мне не о чем писать» или хочет расписание
+  публикаций и список аккаунтов для комментариев.
 ---
 
 # ig-plan
 
-The control room. Everything else in this pack executes; this decides what gets
-executed. Run it once a week, on the same day.
+Пульт управления. Все остальные скиллы набора исполняют, этот решает, что
+исполнять. Запускай раз в неделю, в один и тот же день.
 
-## Input
+## Вход
 
-If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.
-The swipe file is the user's own evidence from `/ig-viral` about which formulas
-are landing in their niche right now, and it outranks anything in this file.
-The log stops the plan repeating a theme from the last fortnight.
+Если есть `~/.claude/instagram/voice.md`, `swipe.md` и `log.md`, прочитай их.
+Файл находок — собственные данные пользователя из `/ig-viral` о том, какие
+формулы заходят в его нише сейчас, и он важнее всего в этом файле. Журнал не
+даёт плану повторить тему последних двух недель.
 
-If they do not exist, ask for four things and write them down:
+Если файлов нет, спроси четыре вещи и запиши:
 
-1. What the user sells, and to whom.
-2. The three or four themes they want to be known for.
-3. What actually happened this week: a client call, a number, a mistake, a
-   thing they built, an argument they had. This is where posts come from.
-4. Ten accounts worth being visible to.
+1. Что пользователь продаёт и кому.
+2. Три–четыре темы, по которым его должны знать.
+3. Что реально случилось на этой неделе: созвон с клиентом, число, ошибка,
+   что-то построенное, спор. Отсюда берутся посты.
+4. Десять аккаунтов, которым стоит мелькать на глазах.
 
-## What to post
+## Что выкладывать
 
-Four to five posts a week, and at least three of them Reels. Reels are the only
-format on Instagram that reliably reaches people who do not follow the account.
-Carousels go deep with the people who already do. Stories are daily and are
-planned separately.
+Четыре–пять постов в неделю, из них минимум три рилса. Рилсы — единственный
+формат в Instagram, который стабильно доходит до тех, кто на аккаунт не
+подписан. Карусели работают вглубь с теми, кто уже подписан. Сторис
+ежедневно и планируются отдельно.
 
-Mix across the week, never two of the same type back to back:
+Смешивай по неделе, два одного типа подряд не ставь:
 
-| type | share | job |
+| тип | сколько | задача |
 | --- | --- | --- |
-| **Proof** | 1 per week | something that happened, with a number. Reel. |
-| **Teach** | 1 to 2 per week | one thing the viewer can do today. Reel or carousel. |
-| **Opinion** | 1 per week | a position that could lose you followers. Reel. |
-| **Story** | 1 per fortnight | a scene with a cost. Reel. |
-| **Offer** | 1 per fortnight | what you sell, said plainly, no apology. Carousel or stories. |
+| **Доказательство** | 1 в неделю | что-то случилось, с числом. Рилс. |
+| **Обучение** | 1–2 в неделю | одна вещь, которую зритель сделает сегодня. Рилс или карусель. |
+| **Мнение** | 1 в неделю | позиция, за которую могут отписаться. Рилс. |
+| **История** | 1 в две недели | сцена с ценой. Рилс. |
+| **Предложение** | 1 в две недели | что продаёшь, прямо, без извинений. Карусель или сторис. |
 
-For each slot give: the theme, the specific angle from what actually happened
-this week, the format, and the hook formula number from `ig-reel/hooks.json`.
-Not a topic, an angle. "AI" is not a plan. "The proposal we lost because the
-draft had an em dash in it" is a Reel.
+Для каждого слота дай: тему, конкретный угол из того, что реально случилось
+на этой неделе, формат и номер формулы крючка из `ig-reel/hooks.json`. Не
+тему, а угол. «ИИ» — не план. «КП, которое мы проиграли, потому что в
+черновике было длинное тире» — рилс.
 
-## When to post
+## Когда выкладывать
 
-Post when the user's audience is awake and not at work. For most consumer
-audiences that is early evening local time; for a business audience, early
-morning.
+Когда аудитория не спит и не на работе. Для большинства потребительских
+аудиторий это ранний вечер по их времени, для деловой — раннее утро. Если
+аудитория в нескольких часовых поясах (Москва, Новосибирск, Казахстан,
+Европа), бери пояс, где её больше всего, и скажи об этом.
 
-But say this plainly: **the hour matters far less than the first two seconds.**
-Instagram will keep showing a Reel for days if it performs, and will bury a
-well-timed one that does not. If the user is optimising posting times before
-their hooks work, they are polishing the wrong thing, and you should say so.
+Но скажи прямо: **час значит гораздо меньше, чем первые две секунды.**
+Instagram днями показывает рилс, если тот работает, и закопает хорошо
+выложенный по времени, если нет. Если пользователь подбирает время публикации
+раньше, чем заработали крючки, он полирует не то, и об этом стоит сказать.
 
-Anchor times to the audience's timezone, not the user's, if those differ.
+## Круг взаимодействий, обязательный
 
-## The engagement round, which is not optional
+20 минут в день, до публикации, а не после. Собери список из 10:
 
-20 minutes a day, before posting, not after. Build a list of 10:
+- **5 для охвата** — аккаунты с нужной аудиторией, где хороший комментарий
+  увидят. Комментируй рано, пока под постом не 200 комментариев.
+- **3 коллеги** — тот же размер, та же сфера. Эта группа отвечает взаимностью.
+- **2 покупателя** — люди, которые реально могут купить. Комментируй неделями
+  до любого директа и никогда не продавай в комментарии.
 
-- **5 reach** - accounts with an audience the user wants, where a good comment
-  gets seen. Comment early, before the thread is 200 deep.
-- **3 peers** - same size, same field. This is the group that reciprocates.
-- **2 buyers** - people who could actually buy. Comment for weeks before any
-  DM, and never pitch in a comment.
+Передай список в `/ig-comment`.
 
-Hand the list to `/ig-comment`.
+## Перекрёстные площадки
 
-## Output
+Если пользователь дублирует рилсы в YouTube Shorts, клипы ВКонтакте или
+Telegram, план остаётся тем же, но учти: во ВКонтакте клипы длиннее 60 секунд
+обрезаются, поэтому всё, что идёт везде, планируй до минуты.
+
+## Вывод
 
 ```
-WEEK OF SEP 15
+НЕДЕЛЯ С 15 СЕНТЯБРЯ
 
-MON  engage only  (20 min, list below)
-TUE  7:30pm  REEL      PROOF    #5  Time Collapse   - 5hr proposal to 20 min
-WED  stories only + engage
-THU  7:00pm  CAROUSEL  TEACH    Job B caption       - the 4-slide clause breakdown
-FRI  7:30pm  REEL      OPINION  #2  Negative Command - stop doing discovery calls
-SAT  -
-SUN  6:00pm  REEL      STORY    #21 Mid-Sentence    - the refund email
+ПН  только взаимодействие  (20 мин, список ниже)
+ВТ  19:30  РИЛС      ДОКАЗАТЕЛЬСТВО  #5  Сжатие времени   - КП за 5 часов → 20 минут
+СР  только сторис + взаимодействие
+ЧТ  19:00  КАРУСЕЛЬ  ОБУЧЕНИЕ        подпись, задача Б    - пункт договора на 4 слайдах
+ПТ  19:30  РИЛС      МНЕНИЕ          #2  Запрет           - хватит бесплатных созвонов
+СБ  -
+ВС  18:00  РИЛС      ИСТОРИЯ         #21 С середины фразы - письмо с требованием возврата
 
-STORIES  every day, 3 to 5 frames, question box on Thursday.
+СТОРИС  каждый день, 3–5 кадров, стикер «Вопрос» в четверг.
 
-ENGAGE  (5 reach / 3 peers / 2 buyers)
+ВЗАИМОДЕЙСТВИЕ  (5 охват / 3 коллеги / 2 покупателя)
   ...
 
-Say "write Tuesday" and I will draft it.
+Скажи «пиши вторник», и я напишу.
 ```
 
-Write the plan to `~/.claude/instagram/plan.md` so the other skills can read
-it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
-it.
+Запиши план в `~/.claude/instagram/plan.md`, чтобы его читали другие скиллы.
+Ничего никуда не ставится в расписание и не публикуется. Это план, исполняет
+его пользователь.

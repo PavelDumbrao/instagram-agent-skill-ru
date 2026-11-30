@@ -1,13 +1,13 @@
 {
-  "name": "instagram-agent",
-  "description": "Thirteen Claude skills that run an Instagram account: Reels off 26 hook formulas with a scored hook and a timed beat sheet, a research skill that finds what is working in your niche and ranks it by outlier multiple, captions linted against the feed truncation, carousels, stories, profile score, weekly plan, comments, replies, DMs, repurposing, audits, and a humanizer that strips the AI fingerprint before anything ships.",
-  "version": "1.0.0",
+  "name": "instagram-agent-ru",
+  "description": "Тринадцать скиллов, которые ведут аккаунт в Instagram на русском: рилсы по 26 формулам крючка с оценкой и раскадровкой по секундам, поиск того, что работает в нише, по кратности к обычным просмотрам, подписи с проверкой обрыва ленты, карусели, сторис, оценка профиля, план недели, комментарии, ответы, директ, переупаковка, аудит и очистка текста от следов ИИ. Русская версия instagram-agent-skill Джейка Шинкариола.",
+  "version": "1.0.0-ru",
   "author": {
-    "name": "Jake Schincariol",
-    "url": "https://opusjake.ai"
+    "name": "Pavel Dumbrao",
+    "url": "https://github.com/PavelDumbrao"
   },
-  "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill",
-  "repository": "https://github.com/Jakeschincariol/instagram-agent-skill",
+  "homepage": "https://github.com/PavelDumbrao/instagram-agent-skill-ru",
+  "repository": "https://github.com/PavelDumbrao/instagram-agent-skill-ru",
   "license": "MIT",
-  "keywords": ["instagram", "reels", "content", "writing", "humanizer", "social", "marketing"]
+  "keywords": ["instagram", "reels", "рилсы", "контент", "russian", "humanizer", "smm", "marketing"]
 }

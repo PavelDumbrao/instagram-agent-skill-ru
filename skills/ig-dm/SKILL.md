@@ -1,118 +1,118 @@
 ---
 name: ig-dm
 description: >-
-  Write Instagram DMs that get replies - the keyword delivery, the first
-  message to someone who engaged, the collab pitch, and the two follow-ups. Use
-  when the user says "DM this person", "what do I send them", "outreach
-  message", "how do I follow up", "pitch this brand", or is reaching out to
-  someone specific.
+  Пишет сообщения в директ Instagram, на которые отвечают: выдачу по слову
+  из комментариев, первое сообщение тому, кто проявил интерес, предложение о
+  коллаборации и два напоминания. Use when пользователь говорит «напиши ему
+  в директ», «что ей отправить», «сообщение для рассылки», «как напомнить о
+  себе», «предложи бренду коллаб» или выходит на конкретного человека.
 ---
 
 # ig-dm
 
-Instagram DMs are the only place on the platform where money actually changes
-hands, and they are also where most accounts burn the goodwill their content
-earned. The difference is entirely about who moved first.
+Директ — единственное место на площадке, где реально переходят деньги, и
+там же большинство аккаунтов сжигает доверие, заработанное контентом. Вся
+разница в том, кто сделал первый шаг.
 
-## The three kinds of DM, and only three are worth writing
+## Три вида сообщений, которые стоит писать
 
-**1. The reply to a hand raised.** They commented the keyword, answered the
-poll, replied to a story, or saved and asked. They moved first. This is 90% of
-the DMs worth sending and it converts because it is not outreach.
+**1. Ответ на поднятую руку.** Человек написал слово, ответил на опрос,
+ответил на сторис или сохранил и спросил. Первым шагнул он. Это 90%
+сообщений, которые стоит отправлять, и они продают, потому что это не
+холодный выход.
 
-**2. The warm approach.** Someone whose posts the user has genuinely been
-commenting on for weeks. There is a shared thread of conversation already.
+**2. Тёплый выход.** Человек, под чьими постами пользователь уже неделями
+искренне комментирует. Общая нить разговора уже есть.
 
-**3. The collab or brand pitch.** A specific proposal to a specific account,
-with a reason it is them.
+**3. Коллаборация или предложение бренду.** Конкретное предложение
+конкретному аккаунту, с причиной, почему именно ему.
 
-Everything else is cold DMing strangers, which is what everybody else does, and
-it is why reply rates sit where they do. If the user is asking for a cold
-sequence, say plainly that it is the lowest-yield thing they could do with the
-same hour, and offer the alternative: comment on those ten accounts for two
-weeks first. Then write it if they still want it.
+Всё остальное — холодные сообщения незнакомцам. Так делают все, поэтому
+отвечают на них так редко. Если пользователь просит холодную рассылку, скажи
+прямо: это самое невыгодное, что можно сделать с тем же часом, и предложи
+альтернативу: сначала две недели комментировать эти десять аккаунтов. Если
+он всё равно хочет, напиши.
 
-## Before writing, get the specifics
+## Перед тем как писать, получи конкретику
 
-Ask in one batched question:
+Одним общим вопросом:
 
-1. **Who** - handle, what they do, and what they posted or did that started
-   this.
-2. **The trigger** - the actual reason to message today. A keyword they
-   commented, a story they replied to, a post they published. Not "they fit the
-   ICP".
-3. **What the user wants** - a conversation, a sale, a collab, a referral. Be
-   honest internally, even if the message does not lead with it.
+1. **Кто** — ник, чем занимается и что он опубликовал или сделал, с чего всё
+   началось.
+2. **Повод** — настоящая причина написать сегодня. Слово в комментарии,
+   ответ на сторис, его пост. Не «подходит под портрет клиента».
+3. **Чего хочет пользователь** — разговор, продажу, коллаборацию, рекомендацию.
+   Честно, хотя бы про себя, даже если сообщение начинается не с этого.
 
-If there is no trigger, there is no message. Say so.
+Нет повода — нет сообщения. Так и скажи.
 
-## The keyword delivery
+## Выдача по слову
 
-The most common DM in this pack and the easiest to ruin. They commented one
-word. They are expecting the thing. So:
+Самое частое сообщение в наборе и самое лёгкое, чтобы испортить. Человек
+написал одно слово. Он ждёт обещанное. Поэтому:
 
 ```
-{their name}, here it is: {the thing, or the link}.
+{имя}, держи: {сама вещь или ссылка}.
 
-{one line on how to use it}
+{одна строка, как этим пользоваться}
 
-{one question they can answer in four words}
+{один вопрос, на который можно ответить в четыре слова}
 ```
 
-Send the thing **first**, in message one, with no gate. A keyword post that
-delivers a "before I send it, can I ask what you do?" is a bait and switch and
-it is remembered. The question at the end is what starts the conversation, and
-it is optional for them.
+Вещь отправляется **сразу**, в первом сообщении, без условий. Пост со словом,
+после которого приходит «прежде чем отправлю, расскажи, чем занимаешься?», —
+подмена, и её запоминают. Вопрос в конце начинает разговор и для человека
+необязателен.
 
-Automated keyword replies are a supported feature for professional accounts,
-through Instagram's own tools or an approved partner. Using that is fine.
-Sending unsolicited bulk DMs is not, and it is the fastest route to a
-restricted account.
+Автоответы на слово — поддерживаемая функция для профессиональных аккаунтов:
+через собственные инструменты Instagram или сервисы на официальном API
+(ChatPlace, ManyChat и похожие). Пользоваться ими можно. Рассылать сообщения
+тем, кто ничего не писал, нельзя, и это самый быстрый путь к ограничению
+аккаунта.
 
-## The first message to someone warm
+## Первое сообщение тёплому человеку
 
-- **Two to four sentences.** A screen of text is a delete.
-- **Reference the specific thing.** The comment, the post, the reply. In their
-  words.
-- **Give before asking.** A number, a template, a name, an answer.
-- **One ask, small.** "Worth a quick call?" beats "let me walk you through the
-  platform".
-- **No link and no calendar in message one.** It reads as a funnel because it
-  is one.
-- **No voice note to a stranger.** It is a great tool and it is for people who
-  already know the user's voice.
+- **Два–четыре предложения.** Экран текста удаляют.
+- **Сошлись на конкретное.** Комментарий, пост, ответ. Его словами.
+- **Сначала дай, потом проси.** Число, шаблон, имя, ответ.
+- **Одна маленькая просьба.** «Созвонимся на 15 минут?» лучше, чем «давай
+  покажу тебе всю платформу».
+- **Ни ссылки, ни календаря в первом сообщении.** Это выглядит как воронка,
+  потому что это воронка.
+- **Без голосовых незнакомцу.** Отличный инструмент, но для тех, кто уже
+  знает голос пользователя.
+- **«Ты» или «вы» — как в его постах и комментариях.** Не угадал — «вы».
 
-## The collab pitch
+## Предложение о коллаборации
 
-Four lines, in this order: what you have watched them do, the specific idea,
-what they get, what you need from them. A collab post lands on both grids and
-reaches both audiences, which is the strongest single growth mechanic on
-Instagram that does not involve paying anybody. Pitch it as that and be
-concrete about who does what.
+Четыре строки в таком порядке: что ты видел у него, конкретная идея, что
+получает он, что нужно от него. Совместный пост попадает в обе сетки и к
+обеим аудиториям, это самый сильный способ роста в Instagram без денег.
+Предлагай именно так и конкретно распиши, кто что делает.
 
-## Follow-ups
+## Напоминания
 
-Two. That is the number.
+Два. Это и есть число.
 
-- **+4 days** - add something new. Never "just bumping this". If there is
-  nothing new, there is no follow-up.
-- **+10 days** - the close-the-loop message. Say you will stop, and mean it.
-  This one gets a surprising share of the total replies, because it removes the
-  pressure.
+- **через 4 дня** — добавь что-то новое. Никогда не «просто напоминаю». Если
+  нового нет, напоминания нет.
+- **через 10 дней** — закрывающее сообщение. Скажи, что больше не будешь
+  писать, и правда не пиши. На него приходит удивительно большая доля всех
+  ответов, потому что оно снимает давление.
 
-Then stop. A third converts nobody and costs the relationship.
+Потом стоп. Третье никого не убеждает и стоит отношений.
 
-## Never
+## Никогда
 
-- Never automate outreach DMs, and never use a tool that sends on a schedule to
-  people who did not interact. It violates Instagram's Terms of Use and
-  restricts the account.
-- Never fabricate having watched something, a mutual, or a shared anything.
-- Never open with "Hey! Quick question" and then not ask a question.
-- Never send the pitch in the same message as the compliment.
+- Никогда не автоматизируй исходящие сообщения и не используй инструмент,
+  который по расписанию пишет тем, кто ничего не делал. Это нарушает Условия
+  использования Instagram и ограничивает аккаунт.
+- Никогда не выдумывай, что смотрел что-то, общих знакомых или что-то общее.
+- Никогда не начинай с «Привет! Есть вопрос» и потом ничего не спрашивай.
+- Никогда не отправляй предложение в одном сообщении с комплиментом.
 
-## Output
+## Вывод
 
-The message, the character count, and the two follow-ups with the day each
-goes out, all run through `/ig-human`. The user sends every one of them by
-hand, or through their own approved automation for keyword replies only.
+Сообщение, число знаков и два напоминания с днём отправки каждого, всё через
+`/ig-human`. Каждое пользователь отправляет руками или, только для ответов на
+слово, через свой сервис автоответов на официальном API.

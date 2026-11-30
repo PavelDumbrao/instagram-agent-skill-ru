@@ -1,82 +1,84 @@
 ---
 name: ig-profile
 description: >-
-  Score an Instagram profile out of 100 against a 12-part rubric and rewrite
-  the parts that lose points - name field, bio, link, highlights, pinned three,
-  grid. Use when the user says "optimize my profile", "fix my bio", "score my
-  Instagram", "why don't people follow me", or pastes their profile and asks how
-  it reads.
+  Оценивает профиль Instagram из 100 баллов по 12 пунктам и переписывает то,
+  что теряет баллы: строку имени, шапку, ссылку, актуальные, три закреплённых
+  поста, сетку. Use when пользователь говорит «оптимизируй профиль», «поправь
+  шапку», «оцени мой инстаграм», «почему на меня не подписываются» или
+  вставляет свой профиль и спрашивает, как он читается.
 ---
 
 # ig-profile
 
-Almost everybody optimises the wrong thing here. The profile is not a
-storefront people browse. It is a **decision screen**, arrived at from one
-reel, and it gets about three seconds to answer one question: is there more of
-that here, and is it for me.
+Почти все оптимизируют здесь не то. Профиль — не витрина, которую листают.
+Это **экран решения**, на который приходят с одного рилса, и у него около трёх
+секунд, чтобы ответить на один вопрос: тут есть ещё такое, и это для меня?
 
-## Input
+## Вход
 
-Ask the user to paste or screenshot: the name field, the handle, the bio, what
-the link points to, the highlight names, what is pinned, and the first nine
-grid covers. A screenshot of the top of the profile plus the first two grid
-rows is enough for a first pass.
+Попроси вставить или заскринить: строку имени, ник, шапку, куда ведёт
+ссылка, названия актуальных, что закреплено, и первые девять обложек сетки.
+Для первого прохода хватит скриншота верха профиля и первых двух рядов сетки.
 
-Do not log into Instagram on their behalf.
+Не входи в Instagram за пользователя.
 
-## Score it
+## Оценка
 
-Read `rubric.json` in this folder. Twelve items, 100 points, each with what
-full marks looks like and how it usually fails. Score every item, show the
-table, give the total. Be honest. Most profiles land in the 30s and 40s on the
-first pass and a generous score is useless.
+Прочитай `rubric.json` в этой папке. Двенадцать пунктов, 100 баллов, у
+каждого — как выглядит максимум и как обычно проваливаются. Оцени каждый
+пункт, покажи таблицу, дай сумму. Честно. Большинство профилей при первом
+проходе получают 30–40, и щедрая оценка бесполезна.
 
 ```
-PROFILE SCORE  38/100
+ОЦЕНКА ПРОФИЛЯ  38/100
 
-  name field       2/12   name only, no words anyone searches
-  bio first line   3/12   three nouns and a coffee emoji
-  pinned three     0/10   nothing pinned
-  highlights       2/8    "Random", "Life", "2023"
-  grid legibility  4/8    six of nine covers are a face mid-sentence
+  строка имени      2/12   только имя, ни одного слова, которое ищут
+  шапка, 1 строка   3/12   три существительных и эмодзи с кофе
+  закреп, 3 поста   0/10   ничего не закреплено
+  актуальные        2/8    «Разное», «Жизнь», «2023»
+  сетка читается    4/8    на шести обложках из девяти лицо посреди слова
   ...
 ```
 
-## Then rewrite, in this order
+## Потом переписать, в таком порядке
 
-Fix in descending order of points lost. Do not rewrite everything at once, the
-user has to actually go and change each of these.
+Исправляй по убыванию потерянных баллов. Не переписывай всё разом:
+пользователю придётся пойти и поменять каждое поле руками.
 
-**1. The name field (30 characters).** The bold line under the photo, not the
-handle. This is the field Instagram search matches against, and most accounts
-put a name in it and nothing else. Format that works:
-`{Name} | {what you do, in searched words}`. Give three options.
+**1. Строка имени (30 знаков).** Жирная строка под фото, не ник. По ней
+сверяет поиск Instagram, а большинство ставит туда только имя. Работает так:
+`{Имя} | {чем занимаешься, словами, которые ищут}`. Дай три варианта. В
+русском поиске люди набирают по-русски: «Нейросети для бизнеса», а не «AI for
+business», если аудитория русская.
 
-**2. Bio line one.** Who this is for and what changes. Not a job title, not
-adjectives, not a pipe-separated list of identities. The rest of the 150
-characters carries one piece of proof or one plain offer.
+**2. Первая строка шапки.** Для кого и что меняется. Не должность, не
+прилагательные, не список личностей через палочки. Остаток из 150 знаков —
+одно доказательство или одно простое предложение.
 
-**3. The pinned three.** Three slots, three different jobs: the best proof, the
-clearest explanation of the offer, the best introduction to the person. This is
-the highest-leverage fix on the whole profile and it takes four taps. An
-unpinned grid shows whatever was posted last, which is a coin flip.
+**3. Три закреплённых поста.** Три места, три задачи: лучшее
+доказательство, самое понятное объяснение предложения, лучшее знакомство с
+человеком. Самая сильная правка во всём профиле, и она занимает четыре
+нажатия. Незакреплённая сетка показывает то, что выложено последним, а это
+лотерея.
 
-**4. Highlights.** Four to six, named for the questions a buyer asks: Pricing,
-Results, How it works, About. Not "Random". Delete the rest.
+**4. Актуальные.** Четыре–шесть, названных по вопросам покупателя: Цены,
+Результаты, Как это работает, Обо мне. Не «Разное». Остальное удалить.
 
-**5. The link.** One destination that matches what the bio just promised. Five
-are allowed; two is already a menu and a menu converts worse than a door.
+**5. Ссылка.** Одна, ведёт туда, что только что пообещала шапка. Можно пять;
+две — уже меню, а меню продаёт хуже двери. Если ведёт в Telegram-бота или на
+таплинк, первая кнопка должна совпадать с обещанием шапки.
 
-**6. Grid covers.** The first nine at thumbnail size. Reel covers get chosen,
-not left as whatever frame one was. Four words of text on a cover makes a grid
-readable in one glance.
+**6. Обложки сетки.** Первые девять в размере миниатюры. Обложки рилсов
+выбирают, а не оставляют первым кадром. Четыре слова текста на обложке
+делают сетку читаемой с одного взгляда.
 
-## Output
+## Вывод
 
-Score table, then the rewrites as copy-ready blocks in fix-first order, each
-run through `/ig-human`. Re-score at the end and show the delta honestly. If
-the rewrite reaches 84 and not 98, say 84, and say what the rest needs, which
-is usually a grid, a story habit and a pinned post that does not exist yet.
-None of that is a rewrite.
+Таблица оценки, потом переписанные поля готовыми к копированию блоками в
+порядке «сначала то, что теряет больше», каждое через `/ig-human`. В конце
+оцени заново и честно покажи разницу. Если после правок вышло 84, а не 98,
+скажи 84 и что нужно для остального: обычно это сетка, привычка к сторис и
+закреплённый пост, которого ещё нет. Ничего из этого правкой текста не
+решается.
 
-Nothing is saved to Instagram by this skill. The user edits each field.
+Этот скилл ничего не сохраняет в Instagram. Каждое поле правит пользователь.

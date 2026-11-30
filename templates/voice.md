@@ -1,67 +1,71 @@
 # voice.md
 
-Copy this to `~/.claude/instagram/voice.md` and fill it in. Every skill in the
-pack reads it. Ten minutes here is the difference between scripts you shoot and
-scripts you rewrite.
+Скопируй в `~/.claude/instagram/voice.md` и заполни. Этот файл читает каждый
+скилл набора. Десять минут здесь — разница между сценарием, который ты
+снимаешь, и сценарием, который переписываешь.
 
-If you would rather not fill it in by hand, send Claude three of your own reels
-or captions and say "write my voice.md from these". That works better than
-guessing at the answers.
+Не хочешь заполнять руками — пришли Claude три своих рилса или подписи и
+скажи «напиши мой voice.md по ним». Это работает лучше, чем угадывать ответы.
 
-This file matters more on Instagram than anywhere else, because you have to say
-the words out loud. A line you would never say is not a draft, it is a retake.
+В Instagram этот файл важнее, чем где-либо: слова придётся сказать вслух.
+Фраза, которую ты никогда не скажешь, — не черновик, а лишний дубль.
 
 ---
 
-## Who I am
+## Кто я
 
-- **Name:**
-- **Handle:**
-- **What I do, in one sentence:**
-- **Who I am talking to:** (be specific: "photographers charging under $2,000",
-  not "creatives")
-- **What I sell:**
+- **Имя:**
+- **Ник:**
+- **Чем занимаюсь, одной фразой:**
+- **К кому обращаюсь:** (конкретно: «фотографы с чеком до 20 000 ₽», а не
+  «творческие люди»)
+- **Что продаю:**
 
-## What I sound like
+## Как я звучу
 
-- **Three of my own reels or captions that sound most like me:** (paste them)
-- **On camera I am:** (fast and loud / dry / calm / funny / deadpan)
-- **Words I actually use:**
-- **Words I would never say out loud:**
-- **Do I swear:** (yes / mild / no)
-- **Emoji in captions:** (never / one, rarely / freely)
-- **Face on camera:** (always / sometimes / faceless)
-- **Voiceover or to-camera:**
-- **Pace:** (words per minute, if you have timed yourself reading a script.
-  `beats.py --wpm` uses this. Most people are between 150 and 200.)
+- **Три моих рилса или подписи, которые больше всего похожи на меня:** (вставь)
+- **В кадре я:** (быстрый и громкий / сухой / спокойный / смешной / с каменным лицом)
+- **Слова, которые я правда говорю:**
+- **Слова, которые я никогда не скажу вслух:**
+- **Ругаюсь ли:** (да / слегка / нет)
+- **На «ты» или на «вы»:**
+- **Эмодзи в подписях:** (никогда / одно, редко / свободно)
+- **Лицо в кадре:** (всегда / иногда / без лица)
+- **Голос за кадром или в камеру:**
+- **Темп:** (слов в минуту, если засекал, как читаешь сценарий. Его берёт
+  `beats.py --wpm`. На русском у большинства 130–180, по умолчанию 150.)
 
-## My positions
+## Мои позиции
 
-Three to five things I believe that some of my audience does not. These are
-where the good reels come from.
+Три–пять вещей, в которые я верю, а часть моей аудитории нет. Отсюда берутся
+хорошие рилсы.
 
 1.
 2.
 3.
 
-## Off limits
+## Чего нельзя
 
-- **Topics I do not post about:**
-- **Clients, numbers or names I cannot say publicly:**
-- **Claims I am not allowed to make:** (regulated industry, employer policy, NDA)
+- **Темы, о которых я не пишу:**
+- **Клиенты, цифры или имена, которые нельзя называть публично:**
+- **Утверждения, которые мне нельзя делать:** (регулируемая сфера, правила
+  работодателя, NDA, маркировка рекламы)
 
-## Proof I can use
+## Доказательства, которые можно использовать
 
-Real numbers, outcomes and stories I am happy to put my name on. The skills will
-never invent one, so if this section is empty, every draft comes back with
-`{{your number}}` in it.
+Настоящие цифры, результаты и истории, под которыми я готов подписаться.
+Скиллы никогда не выдумывают их сами, поэтому если раздел пустой, в каждом
+черновике будет `{{твоё число}}`.
 
 -
 -
 -
 
-## The ask
+## Призыв
 
-- **My keyword CTA, if I use one:** (one word, sayable, no spaces)
-- **What the keyword sends them:**
-- **Where my link goes:**
+- **Слово для комментариев, если есть:** (одно слово, легко сказать, без
+  пробелов: «ГАЙД», «ИИ», «ДОГОВОР»)
+- **Что получает человек за это слово:**
+- **Куда ведёт ссылка в шапке:**
+- **Чем отвечаю на слово:** (вручную / сервис автоответов через
+  официальный API Instagram, например ChatPlace или ManyChat)

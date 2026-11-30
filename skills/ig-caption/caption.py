@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 """
-caption.py - lint an Instagram caption and show exactly what the feed shows
-before the "... more".
+caption.py - проверка подписи в Instagram и показ того, что видно в ленте
+до «... ещё». Русская версия.
 
-Instagram gives a caption about 125 characters in the feed and hides the rest
-behind a tap. Almost every caption that fails, fails there: the hook is in
-sentence three, or the first line is a greeting, or the whole thing opens on a
-hashtag. This prints the visible window as a box so you can read it the way a
-scrolling stranger does, then checks the eight things that are worth checking.
+Instagram показывает в ленте около 125 знаков подписи, остальное прячет за
+нажатием. Почти любая провальная подпись проваливается именно там: крючок
+в третьем предложении, первая строка — приветствие или вся подпись
+начинается с хэштега. Скрипт рисует видимое окно рамкой, чтобы ты прочитал
+его как незнакомец, который листает ленту, и проверяет восемь вещей.
 
-The 125-character cut is an approximation. The real number moves with the
-device, the font size and where your line breaks fall, which is exactly why
-you want a margin rather than a caption engineered to end at 125. Change it
-with --truncate if you want to test a tighter one.
+125 знаков — приблизительно. Реальная граница зависит от телефона, размера
+шрифта и переносов, поэтому нужен запас, а не подпись, подогнанная ровно под
+125. Поменять границу: --truncate.
 
-Usage
+Запуск
   python3 caption.py caption.txt
-  python3 caption.py caption.txt --keywords "proposal software,client contract"
+  python3 caption.py caption.txt --keywords "договор с клиентом,цены на дизайн"
   pbpaste | python3 caption.py -
   python3 caption.py caption.txt --json
 """
@@ -27,52 +26,68 @@ import re
 import sys
 import textwrap
 
-LIMIT = 2200             # Instagram's hard caption limit.
-TRUNCATE = 125           # Roughly where the feed cuts to "... more".
-HASHTAG_LIMIT = 5        # Instagram's cap per post or reel since 18 Dec 2025,
-                         # down from 30. Announced by the @Creators account:
-                         # "using fewer (up to 5) more targeted hashtags,
-                         # rather than many generic ones, can improve both your
-                         # content's performance and people's experience".
+LIMIT = 2200             # жёсткий предел подписи в Instagram.
+TRUNCATE = 125           # примерно здесь лента режет до «... ещё».
+HASHTAG_LIMIT = 5        # предел Instagram на пост или рилс с 18.12.2025
+                         # (было 30). Объявлял аккаунт @Creators: «меньше
+                         # (до 5) более точных хэштегов вместо множества общих».
 
-HASHTAG_RE = re.compile(r"(?:^|\s)(#[A-Za-z0-9_]+)")
-MENTION_RE = re.compile(r"(?:^|\s)(@[A-Za-z0-9_.]+)")
-LINK_RE = re.compile(r"https?://\S+|\bwww\.\S+|\b[a-z0-9-]+\.(?:com|co|io|net|org|ai|app)/\S*",
+HASHTAG_RE = re.compile(r"(?:^|\s)(#\w+)")
+MENTION_RE = re.compile(r"(?:^|\s)(@[\w.]+)")
+LINK_RE = re.compile(r"https?://\S+|\bwww\.\S+|\bt\.me/\S+|"
+                     r"\b[\w-]+\.(?:com|co|io|net|org|ai|app|ru|рф|me|su|online|pro)/\S*",
                      re.IGNORECASE)
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿←-⇿️]")
-CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+CONCRETE_RE = re.compile(r"[$€]\s?\d|\b\d[\d\s,.]*|₽|(?<!^)(?<![.!?]\s)\b(?:[A-ZА-ЯЁ][a-zа-яё]{2,}|[A-Z]{2,})\b",
+                         re.MULTILINE)
 
 ASKS = [
-    (re.compile(r"(?i)\bcomment (?:the word |\")?[A-Z0-9]{2,}\b"), "comment a keyword"),
-    (re.compile(r"(?i)\b(?:dm|message) me\b"), "DM me"),
-    (re.compile(r"(?i)\bsave (?:this|it)\b"), "save this"),
-    (re.compile(r"(?i)\bshare (?:this|it)\b"), "share this"),
-    (re.compile(r"(?i)\bfollow (?:me|for)\b"), "follow"),
-    (re.compile(r"(?i)\blink in (?:my )?bio\b"), "link in bio"),
-    (re.compile(r"(?i)\b(?:swipe|tap) (?:through|left|right|for|to)\b"), "swipe or tap"),
-    (re.compile(r"(?i)\btell me\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
+    (re.compile(r"(?i)\b(?:напиши|пиши|оставь|оставляй|жду)\b[^.!?\n]{0,40}?"
+                r"(?:слово|в комментари\w*|в коммент\w*|[\"«][A-ZА-ЯЁ0-9+]{1,}[\"»]|\b[A-ZА-ЯЁ]{2,}\b)"),
+     "слово в комментариях"),
+    (re.compile(r"(?i)\b(?:в директ|в личк\w|в личные|в лс|в direct)\b"), "написать в директ"),
+    (re.compile(r"(?i)\b(?:сохрани|сохраняй|сохраните)\b"), "сохранить"),
+    (re.compile(r"(?i)\b(?:поделись|перешли|отправь (?:другу|подруге|тому|коллеге))\b"), "переслать"),
+    (re.compile(r"(?i)\b(?:подпишись|подписывайся|подписывайтесь)\b"), "подписаться"),
+    (re.compile(r"(?i)\bссылк\w* (?:в шапке|в профиле|в описании профиля|в био)\b"), "ссылка в шапке"),
+    (re.compile(r"(?i)\b(?:листай|листайте|свайпай|свайпни)\b"), "листать карусель"),
+    (re.compile(r"(?i)\b(?:а ты как|а у тебя|а вы как|какой вариант|что выберешь|расскажи)\b"), "ответить на вопрос"),
 ]
 
 FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryoupage",
                "#trending", "#instagood", "#love", "#follow", "#like4like", "#reels",
-               "#reelsinstagram", "#viralreels", "#instadaily"}
+               "#reelsinstagram", "#viralreels", "#instadaily",
+               "#рек", "#реки", "#рекомендации", "#вреки", "#врек", "#хочуврек",
+               "#хочувреки", "#хочувтоп", "#топ", "#тренды", "#тренд", "#рилс",
+               "#рилсы", "#инстаграм", "#instagram", "#блог", "#блогер", "#популярное",
+               "#лайк", "#подписка", "#взаимныелайки"}
+
+
+def keyword_re(phrase):
+    """Поисковая фраза с учётом падежей: «договор с клиентом» найдёт и
+    «в договоре с клиентом». Длинные слова сравниваются по основе."""
+    parts = []
+    for w in phrase.lower().replace("ё", "е").split():
+        body = re.escape(w[:max(4, len(w) - 2)]) + r"\w*" if len(w) > 4 else re.escape(w)
+        parts.append(body.replace("е", "[её]"))
+    return re.compile(r"(?<!\w)" + r"\s+".join(parts) + r"(?!\w)", re.IGNORECASE)
 
 
 def visible_window(text, cut):
-    """What the feed shows. Instagram cuts mid-word, so this does too."""
+    """Что показывает лента. Instagram режет посреди слова, и мы тоже."""
     flat = text.strip()
     return flat if len(flat) <= cut else flat[:cut]
 
 
 def render_box(window, truncated, out=sys.stdout, width=52):
-    print("\n  WHAT THE FEED SHOWS", file=out)
+    print("\n  ЧТО ВИДНО В ЛЕНТЕ", file=out)
     print("  +" + "-" * (width + 2) + "+", file=out)
     lines = []
     for raw in window.split("\n"):
         lines.extend(textwrap.wrap(raw, width) or [""])
     for line in lines[:8]:
         print(f"  | {line:<{width}} |", file=out)
-    tail = "... more" if truncated else "(whole caption fits)"
+    tail = "... ещё" if truncated else "(подпись видна целиком)"
     print("  +" + "-" * (width + 2 - len(tail) - 2) + f" {tail} " + "+", file=out)
 
 
@@ -97,77 +112,78 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     def add(name, status, detail):
         checks.append({"check": name, "status": status, "detail": detail})
 
-    add("LENGTH", "FAIL" if chars > LIMIT else "PASS",
-        f"{chars} / {LIMIT} characters" + (f", {chars - LIMIT} over the limit"
-                                           if chars > LIMIT else ""))
+    add("ДЛИНА", "ОШИБКА" if chars > LIMIT else "ОК",
+        f"{chars} / {LIMIT} знаков" + (f", на {chars - LIMIT} больше предела"
+                                       if chars > LIMIT else ""))
 
     if not first_line:
-        add("FIRST LINE", "FAIL", "the caption opens on a blank line")
+        add("ПЕРВАЯ СТРОКА", "ОШИБКА", "подпись начинается с пустой строки")
     elif first_line.startswith("#") or first_line.startswith("@"):
-        add("FIRST LINE", "FAIL",
-            "opens on a hashtag or a mention, which is the one position worth a sentence")
+        add("ПЕРВАЯ СТРОКА", "ОШИБКА",
+            "начинается с хэштега или упоминания, а это единственное место, где нужна фраза")
+    elif re.match(r"(?i)^\s*(?:привет|всем привет|здравствуйте|добрый (?:день|вечер)|хай)\b", first_line):
+        add("ПЕРВАЯ СТРОКА", "ОШИБКА", "начинается с приветствия: самое дорогое место отдано пустоте")
     elif len(first_line) > cut:
-        add("FIRST LINE", "WARN",
-            f"{len(first_line)} characters, so it gets cut at {cut} mid-thought. "
-            "Fine if the cut is a cliffhanger, bad if it is a subordinate clause")
+        add("ПЕРВАЯ СТРОКА", "ВНИМАНИЕ",
+            f"{len(first_line)} знаков, обрежется на {cut} посреди мысли. "
+            "Нормально, если обрыв на интриге, плохо, если на придаточном")
     else:
-        add("FIRST LINE", "PASS", f"{len(first_line)} characters, lands whole")
+        add("ПЕРВАЯ СТРОКА", "ОК", f"{len(first_line)} знаков, видна целиком")
 
-    add("HOOK IS CONCRETE", "PASS" if CONCRETE_RE.search(window) else "WARN",
-        f"{len(CONCRETE_RE.findall(window))} number(s) or name(s) in the visible window"
-        + ("" if CONCRETE_RE.search(window) else " - nothing checkable before the tap"))
+    found_concrete = CONCRETE_RE.findall(window)
+    add("КОНКРЕТНЫЙ КРЮЧОК", "ОК" if found_concrete else "ВНИМАНИЕ",
+        f"чисел или имён в видимом окне: {len(found_concrete)}"
+        + ("" if found_concrete else " — до нажатия нечего проверить"))
 
     if len(tags) > HASHTAG_LIMIT:
-        add("HASHTAGS", "FAIL", f"{len(tags)} tags, over Instagram's cap of {HASHTAG_LIMIT}. "
-                                "Tags past the fifth do not count and the block reads as old")
+        add("ХЭШТЕГИ", "ОШИБКА", f"{len(tags)} тегов, больше предела Instagram ({HASHTAG_LIMIT}). "
+                                 "Теги после пятого не считаются, а блок выглядит устаревшим")
     elif len(tags) == HASHTAG_LIMIT and filler:
-        add("HASHTAGS", "WARN", f"{len(tags)} tags, at the cap, and "
-                                f"{len(filler)} of them generic. Spend the five on topics")
+        add("ХЭШТЕГИ", "ВНИМАНИЕ", f"{len(tags)} тегов, это предел, и {len(filler)} из них общие. "
+                                   "Потрать пять мест на темы")
     elif filler:
-        add("HASHTAGS", "WARN", f"{len(tags)} tags, {len(filler)} of them generic "
-                                f"({', '.join(filler[:3])}). Those describe nothing")
+        add("ХЭШТЕГИ", "ВНИМАНИЕ", f"{len(tags)} тегов, {len(filler)} из них общие "
+                                   f"({', '.join(filler[:3])}). Они ничего не описывают")
     else:
-        add("HASHTAGS", "PASS", f"{len(tags)} tag(s)" + (f": {' '.join(tags)}" if tags else ""))
+        add("ХЭШТЕГИ", "ОК", f"тегов: {len(tags)}" + (f": {' '.join(tags)}" if tags else ""))
 
     if not tags:
-        add("TAG PLACEMENT", "PASS", "no tags to place")
-    elif any(re.search(r"(?:^|\s)" + re.escape(t) + r"\b", window) for t in tags):
-        add("TAG PLACEMENT", "WARN", "a hashtag is inside the visible window, "
-                                     "spending feed space on a label")
+        add("МЕСТО ТЕГОВ", "ОК", "тегов нет")
+    elif any(re.search(r"(?:^|\s)" + re.escape(t) + r"(?!\w)", window) for t in tags):
+        add("МЕСТО ТЕГОВ", "ВНИМАНИЕ", "хэштег попал в видимое окно и съел место в ленте")
     else:
-        add("TAG PLACEMENT", "PASS", "tags are below the fold")
+        add("МЕСТО ТЕГОВ", "ОК", "теги ниже обрыва")
 
-    add("LINKS", "WARN" if links else "PASS",
-        f"{len(links)} link(s) in the caption, and captions are not clickable. "
-        f"Move it to the bio or the DM" if links else "no dead links in the body")
+    add("ССЫЛКИ", "ВНИМАНИЕ" if links else "ОК",
+        f"ссылок в подписи: {len(links)}, а подписи не кликаются. "
+        f"Перенеси в шапку профиля или в директ" if links else "мёртвых ссылок в тексте нет")
 
     if len(asks) == 1:
-        add("ONE ASK", "PASS", f"one call to action: {asks[0]}")
+        add("ОДИН ПРИЗЫВ", "ОК", f"один призыв: {asks[0]}")
     elif not asks:
-        add("ONE ASK", "WARN", "no call to action. Decide what this post is for")
+        add("ОДИН ПРИЗЫВ", "ВНИМАНИЕ", "призыва нет. Реши, зачем этот пост")
     else:
-        add("ONE ASK", "WARN", f"{len(asks)} asks ({', '.join(asks)}). "
-                               "Two asks is the same as none")
+        add("ОДИН ПРИЗЫВ", "ВНИМАНИЕ", f"призывов {len(asks)} ({', '.join(asks)}). "
+                                       "Два призыва — то же, что ни одного")
 
     density = len(emoji) * 100 / max(chars, 1)
-    add("EMOJI", "WARN" if density > 4 else "PASS",
-        f"{len(emoji)} emoji, {density:.1f} per 100 characters"
-        + (" - reads as decoration" if density > 4 else ""))
+    add("ЭМОДЗИ", "ВНИМАНИЕ" if density > 4 else "ОК",
+        f"эмодзи: {len(emoji)}, {density:.1f} на 100 знаков"
+        + (" — уже украшение, а не пунктуация" if density > 4 else ""))
 
     if keywords:
-        low = stripped.lower()
-        found = [k for k in keywords if k.lower() in low]
-        missing = [k for k in keywords if k.lower() not in low]
-        in_window = [k for k in found if k.lower() in window.lower()]
-        status = "PASS" if not missing else ("WARN" if found else "FAIL")
-        add("SEARCH TERMS", status,
-            f"{len(found)}/{len(keywords)} present"
-            + (f", {len(in_window)} in the visible window" if found else "")
-            + (f". Missing: {', '.join(missing)}" if missing else ""))
+        found = [k for k in keywords if keyword_re(k).search(stripped)]
+        missing = [k for k in keywords if k not in found]
+        in_window = [k for k in found if keyword_re(k).search(window)]
+        status = "ОК" if not missing else ("ВНИМАНИЕ" if found else "ОШИБКА")
+        add("ПОИСКОВЫЕ ФРАЗЫ", status,
+            f"есть {len(found)} из {len(keywords)}"
+            + (f", в видимом окне {len(in_window)}" if found else "")
+            + (f". Нет: {', '.join(missing)}" if missing else ""))
 
-    fails = sum(1 for c in checks if c["status"] == "FAIL")
-    warns = sum(1 for c in checks if c["status"] == "WARN")
-    verdict = "FIX" if fails else ("REVIEW" if warns else "READY")
+    fails = sum(1 for c in checks if c["status"] == "ОШИБКА")
+    warns = sum(1 for c in checks if c["status"] == "ВНИМАНИЕ")
+    verdict = "ИСПРАВИТЬ" if fails else ("ПРОВЕРИТЬ" if warns else "ГОТОВО")
 
     return {
         "characters": chars, "limit": LIMIT, "truncate_at": cut,
@@ -180,24 +196,24 @@ def analyse(text, cut=TRUNCATE, keywords=None):
 
 
 def render(a, out=sys.stdout):
-    head = (f"CAPTION LINT  ·  {a['characters']} / {a['limit']} chars  ·  "
-            f"{len(a['hashtags'])} hashtags  ·  {len(a['asks'])} ask(s)")
+    head = (f"ПРОВЕРКА ПОДПИСИ  ·  {a['characters']} / {a['limit']} знаков  ·  "
+            f"хэштегов {len(a['hashtags'])}  ·  призывов {len(a['asks'])}")
     print("\n" + head, file=out)
     print("=" * max(len(head), 62), file=out)
     render_box(a["visible"], a["truncated"], out=out)
     print("", file=out)
     for c in a["checks"]:
-        print(f"  {c['status']:<5} {c['check']:<17} {c['detail']}", file=out)
+        print(f"  {c['status']:<8} {c['check']:<17} {c['detail']}", file=out)
     print("-" * max(len(head), 62), file=out)
-    print(f"  VERDICT  {a['verdict']}\n", file=out)
+    print(f"  ИТОГ  {a['verdict']}\n", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Lint an Instagram caption.")
-    ap.add_argument("input", nargs="?", default="-", help="caption file, or - for stdin")
+    ap = argparse.ArgumentParser(description="Проверка подписи в Instagram.")
+    ap.add_argument("input", nargs="?", default="-", help="файл с подписью или - для stdin")
     ap.add_argument("--truncate", type=int, default=TRUNCATE,
-                    help=f"characters shown before '... more' (default {TRUNCATE})")
-    ap.add_argument("--keywords", default="", help="comma-separated terms you want to be found for")
+                    help=f"сколько знаков видно до «... ещё» (по умолчанию {TRUNCATE})")
+    ap.add_argument("--keywords", default="", help="поисковые фразы через запятую")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -207,7 +223,7 @@ def main():
         print(json.dumps(a, indent=2, ensure_ascii=False))
     else:
         render(a)
-    sys.exit(0 if a["verdict"] == "READY" else 1)
+    sys.exit(0 if a["verdict"] == "ГОТОВО" else 1)
 
 
 if __name__ == "__main__":
